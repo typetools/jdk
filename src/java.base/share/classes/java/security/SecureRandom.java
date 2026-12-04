@@ -25,6 +25,7 @@
 
 package java.security;
 
+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
@@ -152,7 +153,7 @@ import java.util.regex.Pattern;
  * @since 1.1
  */
 
-@AnnotatedFor({"signedness"})
+@AnnotatedFor({"randomsetseed", "signedness"})
 @RandomGeneratorProperties(
         name = "SecureRandom",
         isStochastic = true
@@ -219,7 +220,7 @@ public class SecureRandom extends java.util.Random {
      * Java Security Standard Algorithm Names Specification</a>
      * for information about standard RNG algorithm names.
      */
-    public SecureRandom() {
+    public @SettableSeed SecureRandom() {
         /*
          * This call to our superclass constructor will result in a call
          * to our own {@code setSeed} method, which will return
@@ -263,7 +264,7 @@ public class SecureRandom extends java.util.Random {
      * @param seed the seed.
      * @throws NullPointerException if {@code seed} is {@code null}
      */
-    public SecureRandom(byte[] seed) {
+    public @SettableSeed SecureRandom(byte[] seed) {
         super(0);
         Objects.requireNonNull(seed);
         getDefaultPRNG(true, seed);
@@ -325,7 +326,7 @@ public class SecureRandom extends java.util.Random {
      * @param secureRandomSpi the {@code SecureRandom} implementation.
      * @param provider the provider.
      */
-    protected SecureRandom(SecureRandomSpi secureRandomSpi,
+    protected @SettableSeed SecureRandom(SecureRandomSpi secureRandomSpi,
                            Provider provider) {
         this(secureRandomSpi, provider, null);
     }
@@ -387,7 +388,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 1.2
      */
-    public static SecureRandom getInstance(String algorithm)
+    public static @SettableSeed SecureRandom getInstance(String algorithm)
             throws NoSuchAlgorithmException {
         Objects.requireNonNull(algorithm, "null algorithm name");
         Instance instance = GetInstance.getInstance("SecureRandom",
@@ -434,7 +435,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 1.2
      */
-    public static SecureRandom getInstance(String algorithm, String provider)
+    public static @SettableSeed SecureRandom getInstance(String algorithm, String provider)
             throws NoSuchAlgorithmException, NoSuchProviderException {
         Objects.requireNonNull(algorithm, "null algorithm name");
         Instance instance = GetInstance.getInstance("SecureRandom",
@@ -475,7 +476,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 1.4
      */
-    public static SecureRandom getInstance(String algorithm,
+    public static @SettableSeed SecureRandom getInstance(String algorithm,
             Provider provider) throws NoSuchAlgorithmException {
         Objects.requireNonNull(algorithm, "null algorithm name");
         Instance instance = GetInstance.getInstance("SecureRandom",
@@ -530,7 +531,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 9
      */
-    public static SecureRandom getInstance(
+    public static @SettableSeed SecureRandom getInstance(
             String algorithm, SecureRandomParameters params)
             throws NoSuchAlgorithmException {
         Objects.requireNonNull(algorithm, "null algorithm name");
@@ -585,7 +586,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 9
      */
-    public static SecureRandom getInstance(String algorithm,
+    public static @SettableSeed SecureRandom getInstance(String algorithm,
             SecureRandomParameters params, String provider)
             throws NoSuchAlgorithmException, NoSuchProviderException {
         Objects.requireNonNull(algorithm, "null algorithm name");
@@ -634,7 +635,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 9
      */
-    public static SecureRandom getInstance(String algorithm,
+    public static @SettableSeed SecureRandom getInstance(String algorithm,
             SecureRandomParameters params, Provider provider)
             throws NoSuchAlgorithmException {
         Objects.requireNonNull(algorithm, "null algorithm name");
@@ -746,7 +747,7 @@ public class SecureRandom extends java.util.Random {
      * @see #getSeed
      */
     @Override
-    public void setSeed(long seed) {
+    public void setSeed(@SettableSeed SecureRandom this, long seed) {
         /*
          * Ignore call from super constructor as well as any other calls
          * unfortunate enough to be passing 0. All SecureRandom
@@ -943,7 +944,7 @@ public class SecureRandom extends java.util.Random {
      *
      * @since 1.8
      */
-    public static SecureRandom getInstanceStrong()
+    public static @SettableSeed SecureRandom getInstanceStrong()
             throws NoSuchAlgorithmException {
 
         @SuppressWarnings("removal")
