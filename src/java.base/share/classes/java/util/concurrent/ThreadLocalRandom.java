@@ -38,9 +38,6 @@
 
 package java.util.concurrent;
 
-import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
-import org.checkerframework.framework.qual.AnnotatedFor;
-
 import java.io.ObjectStreamField;
 import java.math.BigInteger;
 import java.security.AccessControlContext;
@@ -93,7 +90,6 @@ import jdk.internal.misc.VM;
  * @author Doug Lea
  */
 
-@AnnotatedFor({"randomsetseed"})
 @RandomGeneratorProperties(
         name = "ThreadLocalRandom",
         i = 64, j = 0, k = 0,
@@ -200,7 +196,7 @@ public final class ThreadLocalRandom extends Random {
      *
      * @throws UnsupportedOperationException always
      */
-    public void setSeed(@SettableSeed ThreadLocalRandom this, long seed) {
+    public void setSeed(long seed) {
         // only allow call from super() constructor
         if (initialized)
             throw new UnsupportedOperationException();
