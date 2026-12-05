@@ -27,6 +27,8 @@ package java.nio.file.spi;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.channels.AsynchronousFileChannel;
@@ -114,7 +116,7 @@ import sun.nio.ch.FileChannelImpl;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning", "nullness"})
+@AnnotatedFor({"interning", "nullness", "pathtofile"})
 public abstract @UsesObjectEquals class FileSystemProvider {
     // lock using when loading providers
     private static final Object lock = new Object();
@@ -267,7 +269,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      * @throws  FileSystemAlreadyExistsException
      *          If the file system has already been created
      */
-    public abstract FileSystem newFileSystem(URI uri, Map<String,?> env)
+    public abstract @MaybeToFileSupported FileSystem newFileSystem(URI uri, Map<String,?> env)
         throws IOException;
 
     /**
@@ -309,7 +311,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          If a security manager is installed and it denies an unspecified
      *          permission.
      */
-    public abstract FileSystem getFileSystem(URI uri);
+    public abstract @MaybeToFileSupported FileSystem getFileSystem(URI uri);
 
     /**
      * Return a {@code Path} object by converting the given {@link URI}. The
@@ -342,7 +344,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          If a security manager is installed and it denies an unspecified
      *          permission.
      */
-    public abstract Path getPath(URI uri);
+    public abstract @MaybeToFileSupported Path getPath(URI uri);
 
     /**
      * Constructs a new {@code FileSystem} to access the contents of a file as a
@@ -379,7 +381,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          If a security manager is installed and it denies an unspecified
      *          permission.
      */
-    public FileSystem newFileSystem(Path path, Map<String,?> env)
+    public @MaybeToFileSupported FileSystem newFileSystem(@MaybeToFileSupported Path path, Map<String,?> env)
         throws IOException
     {
         throw new UnsupportedOperationException();
@@ -413,7 +415,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkRead(String) checkRead}
      *          method is invoked to check read access to the file.
      */
-    public InputStream newInputStream(Path path, OpenOption... options)
+    public InputStream newInputStream(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         for (OpenOption opt : options) {
@@ -468,7 +470,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          invoked to check delete access if the file is opened with the
      *          {@code DELETE_ON_CLOSE} option.
      */
-    public OutputStream newOutputStream(Path path, OpenOption... options)
+    public OutputStream newOutputStream(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         int len = options.length;
@@ -530,7 +532,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          SecurityManager#checkWrite(String)} method is invoked to check
      *          write access if the file is opened for writing
      */
-    public FileChannel newFileChannel(Path path,
+    public FileChannel newFileChannel(@MaybeToFileSupported Path path,
                                       Set<? extends OpenOption> options,
                                       FileAttribute<?>... attrs)
         throws IOException
@@ -583,7 +585,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          SecurityManager#checkWrite(String)} method is invoked to check
      *          write access if the file is opened for writing
      */
-    public AsynchronousFileChannel newAsynchronousFileChannel(Path path,
+    public AsynchronousFileChannel newAsynchronousFileChannel(@MaybeToFileSupported Path path,
                                                               Set<? extends OpenOption> options,
                                                               @Nullable ExecutorService executor,
                                                               FileAttribute<?>... attrs)
@@ -630,7 +632,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          invoked to check delete access if the file is opened with the
      *          {@code DELETE_ON_CLOSE} option.
      */
-    public abstract SeekableByteChannel newByteChannel(Path path,
+    public abstract SeekableByteChannel newByteChannel(@MaybeToFileSupported Path path,
         Set<? extends OpenOption> options, FileAttribute<?>... attrs) throws IOException;
 
     /**
@@ -657,8 +659,8 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkRead(String) checkRead}
      *          method is invoked to check read access to the directory.
      */
-    public abstract DirectoryStream<Path> newDirectoryStream(Path dir,
-         DirectoryStream.Filter<? super Path> filter) throws IOException;
+    public abstract DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@PolyToFileSupported Path dir,
+         DirectoryStream.Filter<? super @PolyToFileSupported Path> filter) throws IOException;
 
     /**
      * Creates a new directory. This method works in exactly the manner
@@ -683,7 +685,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkWrite(String) checkWrite}
      *          method is invoked to check write access to the new directory.
      */
-    public abstract void createDirectory(Path dir, FileAttribute<?>... attrs)
+    public abstract void createDirectory(@MaybeToFileSupported Path dir, FileAttribute<?>... attrs)
         throws IOException;
 
     /**
@@ -716,7 +718,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          or its {@link SecurityManager#checkWrite(String) checkWrite}
      *          method denies write access to the path of the symbolic link.
      */
-    public void createSymbolicLink(Path link, Path target, FileAttribute<?>... attrs)
+    public void createSymbolicLink(@MaybeToFileSupported Path link, @MaybeToFileSupported Path target, FileAttribute<?>... attrs)
         throws IOException
     {
         throw new UnsupportedOperationException();
@@ -750,7 +752,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          method denies write access to either the  link or the
      *          existing file.
      */
-    public void createLink(Path link, Path existing) throws IOException {
+    public void createLink(@MaybeToFileSupported Path link, @MaybeToFileSupported Path existing) throws IOException {
         throw new UnsupportedOperationException();
     }
 
@@ -774,7 +776,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkDelete(String)} method
      *          is invoked to check delete access to the file
      */
-    public abstract void delete(Path path) throws IOException;
+    public abstract void delete(@MaybeToFileSupported Path path) throws IOException;
 
     /**
      * Deletes a file if it exists. This method works in exactly the manner
@@ -802,7 +804,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkDelete(String)} method
      *          is invoked to check delete access to the file
      */
-    public boolean deleteIfExists(Path path) throws IOException {
+    public boolean deleteIfExists(@MaybeToFileSupported Path path) throws IOException {
         try {
             delete(path);
             return true;
@@ -835,7 +837,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          is installed, it checks that {@code FilePermission} has been
      *          granted with the "{@code readlink}" action to read the link.
      */
-    public Path readSymbolicLink(Path link) throws IOException {
+    public @PolyToFileSupported Path readSymbolicLink(@PolyToFileSupported Path link) throws IOException {
         throw new UnsupportedOperationException();
     }
 
@@ -873,7 +875,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          copied the security manager is invoked to check {@link
      *          LinkPermission}{@code ("symbolic")}.
      */
-    public abstract void copy(Path source, Path target, CopyOption... options)
+    public abstract void copy(@MaybeToFileSupported Path source, @MaybeToFileSupported Path target, CopyOption... options)
         throws IOException;
 
     /**
@@ -909,7 +911,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          method is invoked to check write access to both the source and
      *          target file.
      */
-    public abstract void move(Path source, Path target, CopyOption... options)
+    public abstract void move(@MaybeToFileSupported Path source, @MaybeToFileSupported Path target, CopyOption... options)
         throws IOException;
 
     /**
@@ -930,7 +932,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkRead(String) checkRead}
      *          method is invoked to check read access to both files.
      */
-    public abstract boolean isSameFile(Path path, Path path2)
+    public abstract boolean isSameFile(@MaybeToFileSupported Path path, @MaybeToFileSupported Path path2)
         throws IOException;
 
     /**
@@ -952,7 +954,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          installed, the {@link SecurityManager#checkRead(String) checkRead}
      *          method is invoked to check read access to the file.
      */
-    public abstract boolean isHidden(Path path) throws IOException;
+    public abstract boolean isHidden(@MaybeToFileSupported Path path) throws IOException;
 
     /**
      * Returns the {@link FileStore} representing the file store where a file
@@ -973,7 +975,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          addition it checks
      *          {@link RuntimePermission}{@code ("getFileStoreAttributes")}
      */
-    public abstract FileStore getFileStore(Path path) throws IOException;
+    public abstract FileStore getFileStore(@MaybeToFileSupported Path path) throws IOException;
 
     /**
      * Checks the existence, and optionally the accessibility, of a file.
@@ -1053,7 +1055,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          and {@link SecurityManager#checkExec(String) checkExec} is invoked
      *          when checking execute access.
      */
-    public abstract void checkAccess(Path path, AccessMode... modes)
+    public abstract void checkAccess(@MaybeToFileSupported Path path, AccessMode... modes)
         throws IOException;
 
     /**
@@ -1074,7 +1076,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          the attribute view type is not available
      */
     public abstract <V extends @Nullable FileAttributeView> V
-        getFileAttributeView(Path path, Class<V> type, LinkOption... options);
+        getFileAttributeView(@MaybeToFileSupported Path path, Class<V> type, LinkOption... options);
 
     /**
      * Reads a file's attributes as a bulk operation. This method works in
@@ -1103,7 +1105,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          method is invoked to check read access to the file
      */
     public abstract <A extends BasicFileAttributes> A
-        readAttributes(Path path, Class<A> type, LinkOption... options) throws IOException;
+        readAttributes(@MaybeToFileSupported Path path, Class<A> type, LinkOption... options) throws IOException;
 
     /**
      * Reads a set of file attributes as a bulk operation. This method works in
@@ -1134,7 +1136,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          to read security sensitive attributes then the security manager
      *          may be invoked to check for additional permissions.
      */
-    public abstract Map<String,Object> readAttributes(Path path, String attributes,
+    public abstract Map<String,Object> readAttributes(@MaybeToFileSupported Path path, String attributes,
                                                       LinkOption... options)
         throws IOException;
 
@@ -1170,7 +1172,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *          to set security sensitive attributes then the security manager
      *          may be invoked to check for additional permissions.
      */
-    public abstract void setAttribute(Path path, String attribute,
+    public abstract void setAttribute(@MaybeToFileSupported Path path, String attribute,
                                       Object value, LinkOption... options)
         throws IOException;
 
@@ -1201,7 +1203,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *
      * @since 20
      */
-    public boolean exists(Path path, LinkOption... options) {
+    public boolean exists(@MaybeToFileSupported Path path, LinkOption... options) {
         try {
             if (followLinks(options)) {
                 this.checkAccess(path);
@@ -1266,7 +1268,7 @@ public abstract @UsesObjectEquals class FileSystemProvider {
      *
      * @since 20
      */
-    public <A extends BasicFileAttributes> A readAttributesIfExists(Path path,
+    public <A extends BasicFileAttributes> A readAttributesIfExists(@MaybeToFileSupported Path path,
                                                                     Class<A> type,
                                                                     LinkOption... options)
         throws IOException

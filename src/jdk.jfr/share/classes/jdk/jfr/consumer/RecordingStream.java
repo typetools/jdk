@@ -49,6 +49,8 @@ import jdk.jfr.internal.SecuritySupport;
 import jdk.jfr.internal.Utils;
 import jdk.jfr.internal.consumer.EventDirectoryStream;
 import jdk.jfr.internal.management.StreamBarrier;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A recording stream produces events from the current JVM (Java Virtual
@@ -62,6 +64,7 @@ import jdk.jfr.internal.management.StreamBarrier;
  *
  * @since 14
  */
+@AnnotatedFor({"pathtofile"})
 public final class RecordingStream implements AutoCloseable, EventStream {
 
     static final class ChunkConsumer implements Consumer<Long> {
@@ -440,7 +443,7 @@ public final class RecordingStream implements AutoCloseable, EventStream {
      *
      * @since 17
      */
-    public void dump(Path destination) throws IOException {
+    public void dump(@MaybeToFileSupported Path destination) throws IOException {
         Objects.requireNonNull(destination, "destination");
         Object recorder = PrivateAccess.getInstance().getPlatformRecorder();
         synchronized (recorder) {

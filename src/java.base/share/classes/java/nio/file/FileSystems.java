@@ -27,6 +27,8 @@ package java.nio.file;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.file.spi.FileSystemProvider;
@@ -90,7 +92,7 @@ import sun.nio.fs.DefaultFileSystemProvider;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning", "nullness"})
+@AnnotatedFor({"interning", "nullness", "pathtofile"})
 public final @UsesObjectEquals class FileSystems {
     private FileSystems() { }
 
@@ -183,7 +185,7 @@ public final @UsesObjectEquals class FileSystems {
      *
      * @return  the default file system
      */
-    public static FileSystem getDefault() {
+    public static @ToFileSupported FileSystem getDefault() {
         if (VM.isModuleSystemInited()) {
             return DefaultFileSystemHolder.defaultFileSystem;
         } else {
@@ -230,7 +232,7 @@ public final @UsesObjectEquals class FileSystems {
      *          if a security manager is installed and it denies an unspecified
      *          permission
      */
-    public static FileSystem getFileSystem(URI uri) {
+    public static @MaybeToFileSupported FileSystem getFileSystem(URI uri) {
         String scheme = uri.getScheme();
         if (scheme == null) {
             throw new IllegalArgumentException(uri.toString());
@@ -287,7 +289,7 @@ public final @UsesObjectEquals class FileSystems {
      *          if a security manager is installed and it denies an unspecified
      *          permission required by the file system provider implementation
      */
-    public static FileSystem newFileSystem(URI uri, Map<String,?> env)
+    public static @MaybeToFileSupported FileSystem newFileSystem(URI uri, Map<String,?> env)
         throws IOException
     {
         return newFileSystem(uri, env, null);
@@ -332,7 +334,7 @@ public final @UsesObjectEquals class FileSystems {
      *          if a security manager is installed and it denies an unspecified
      *          permission required by the file system provider implementation
      */
-    public static FileSystem newFileSystem(URI uri, Map<String,?> env, @Nullable ClassLoader loader)
+    public static @MaybeToFileSupported FileSystem newFileSystem(URI uri, Map<String,?> env, @Nullable ClassLoader loader)
         throws IOException
     {
         String scheme = uri.getScheme();
@@ -398,7 +400,7 @@ public final @UsesObjectEquals class FileSystems {
      *          if a security manager is installed and it denies an unspecified
      *          permission
      */
-    public static FileSystem newFileSystem(Path path,
+    public static @MaybeToFileSupported FileSystem newFileSystem(@MaybeToFileSupported Path path,
                                            @Nullable ClassLoader loader)
         throws IOException
     {
@@ -439,7 +441,7 @@ public final @UsesObjectEquals class FileSystems {
      *
      * @since 13
      */
-    public static FileSystem newFileSystem(Path path, Map<String,?> env)
+    public static @MaybeToFileSupported FileSystem newFileSystem(@MaybeToFileSupported Path path, Map<String,?> env)
         throws IOException
     {
         return newFileSystem(path, env, null);
@@ -476,7 +478,7 @@ public final @UsesObjectEquals class FileSystems {
      *
      * @since 13
      */
-    public static FileSystem newFileSystem(Path path) throws IOException {
+    public static @MaybeToFileSupported FileSystem newFileSystem(@MaybeToFileSupported Path path) throws IOException {
         return newFileSystem(path, Map.of(), null);
     }
 
@@ -521,7 +523,7 @@ public final @UsesObjectEquals class FileSystems {
      *
      * @since 13
      */
-    public static FileSystem newFileSystem(Path path, Map<String,?> env,
+    public static @MaybeToFileSupported FileSystem newFileSystem(@MaybeToFileSupported Path path, Map<String,?> env,
                                            @Nullable ClassLoader loader)
         throws IOException
     {

@@ -25,6 +25,9 @@
 
 package java.nio.file;
 
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
+
 /**
  * An interface that is implemented by objects that perform match operations on
  * paths.
@@ -34,6 +37,7 @@ package java.nio.file;
  * @see FileSystem#getPathMatcher
  * @see Files#newDirectoryStream(Path,String)
  */
+@AnnotatedFor({"pathtofile"})
 @FunctionalInterface
 public interface PathMatcher {
     /**
@@ -45,5 +49,5 @@ public interface PathMatcher {
      * @return  {@code true} if, and only if, the path matches this
      *          matcher's pattern
      */
-    boolean matches(Path path);
+    boolean matches(@MaybeToFileSupported Path path);
 }
