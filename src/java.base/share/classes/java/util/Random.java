@@ -29,7 +29,6 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.index.qual.Positive;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
-import org.checkerframework.checker.randomsetseed.qual.PolySettableSeed;
 import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.framework.qual.AnnotatedFor;
@@ -386,7 +385,7 @@ public @UsesObjectEquals class Random implements RandomGenerator, java.io.Serial
      * @throws NullPointerException if generator is null
      * @since 19
      */
-    public static @PolySettableSeed Random from(@PolySettableSeed RandomGenerator generator) {
+    public static Random from(RandomGenerator generator) {
         Objects.requireNonNull(generator);
         if (generator instanceof Random rand)
             return rand;
