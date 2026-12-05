@@ -27,6 +27,7 @@ package java.nio.file;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.mustcall.qual.InheritableMustCall;
+import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.CFComment;
 
@@ -100,7 +101,7 @@ import java.io.IOException;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning", "mustcall"})
+@AnnotatedFor({"interning", "mustcall", "pathtofile"})
 @CFComment({"FileSystem_s cannot leak.  Their close() method is a convenience for closing the channels/files/etc that they wrap."})
 @InheritableMustCall({})
 public abstract @UsesObjectEquals class FileSystem
@@ -198,7 +199,7 @@ public abstract @UsesObjectEquals class FileSystem
      *
      * @return  An object to iterate over the root directories
      */
-    public abstract Iterable<Path> getRootDirectories();
+    public abstract Iterable<@PolyToFileSupported Path> getRootDirectories(@PolyToFileSupported FileSystem this);
 
     /**
      * Returns an object to iterate over the underlying file stores.
@@ -301,7 +302,7 @@ public abstract @UsesObjectEquals class FileSystem
      * @throws  InvalidPathException
      *          If the path string cannot be converted
      */
-    public abstract Path getPath(String first, String... more);
+    public abstract @PolyToFileSupported Path getPath(@PolyToFileSupported FileSystem this, String first, String... more);
 
     /**
      * Returns a {@code PathMatcher} that performs match operations on the

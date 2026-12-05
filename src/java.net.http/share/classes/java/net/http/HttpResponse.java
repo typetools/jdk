@@ -59,6 +59,10 @@ import jdk.internal.net.http.ResponseSubscribers;
 import jdk.internal.net.http.ResponseSubscribers.PathSubscriber;
 import static java.nio.file.StandardOpenOption.*;
 import static jdk.internal.net.http.common.Utils.charsetFrom;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * An HTTP response.
@@ -88,6 +92,7 @@ import static jdk.internal.net.http.common.Utils.charsetFrom;
  * @param <T> the response body type
  * @since 11
  */
+@AnnotatedFor({"pathtofile"})
 public interface HttpResponse<T> {
 
 
@@ -537,7 +542,7 @@ public interface HttpResponse<T> {
          *         {@link SecurityManager#checkWrite(String) checkWrite}
          *         is invoked to check write access to the given file
          */
-        public static BodyHandler<Path> ofFile(Path file, OpenOption... openOptions) {
+        public static BodyHandler<@PolyToFileSupported Path> ofFile(@PolyToFileSupported Path file, OpenOption... openOptions) {
             Objects.requireNonNull(file);
             List<OpenOption> opts = List.of(openOptions);
             if (opts.contains(DELETE_ON_CLOSE) || opts.contains(READ)) {
@@ -569,7 +574,7 @@ public interface HttpResponse<T> {
          *         {@link SecurityManager#checkWrite(String) checkWrite}
          *         is invoked to check write access to the given file
          */
-        public static BodyHandler<Path> ofFile(Path file) {
+        public static BodyHandler<@PolyToFileSupported Path> ofFile(@PolyToFileSupported Path file) {
             return BodyHandlers.ofFile(file, CREATE, WRITE);
         }
 
@@ -611,7 +616,7 @@ public interface HttpResponse<T> {
          *         {@linkplain SecurityManager#checkWrite(String) write access}
          *         to the files within the directory.
          */
-        public static BodyHandler<Path> ofFileDownload(Path directory,
+        public static BodyHandler<@ToFileSupported Path> ofFileDownload(@MaybeToFileSupported Path directory,
                                                        OpenOption... openOptions) {
             Objects.requireNonNull(directory);
             List<OpenOption> opts = List.of(openOptions);
@@ -1115,7 +1120,7 @@ public interface HttpResponse<T> {
          *         {@link SecurityManager#checkWrite(String) checkWrite}
          *         is invoked to check write access to the given file
          */
-        public static BodySubscriber<Path> ofFile(Path file, OpenOption... openOptions) {
+        public static BodySubscriber<@PolyToFileSupported Path> ofFile(@PolyToFileSupported Path file, OpenOption... openOptions) {
             Objects.requireNonNull(file);
             List<OpenOption> opts = List.of(openOptions);
             if (opts.contains(DELETE_ON_CLOSE) || opts.contains(READ)) {
@@ -1147,7 +1152,7 @@ public interface HttpResponse<T> {
          *         {@link SecurityManager#checkWrite(String) checkWrite}
          *         is invoked to check write access to the given file
          */
-        public static BodySubscriber<Path> ofFile(Path file) {
+        public static BodySubscriber<@PolyToFileSupported Path> ofFile(@PolyToFileSupported Path file) {
             return ofFile(file, CREATE, WRITE);
         }
 

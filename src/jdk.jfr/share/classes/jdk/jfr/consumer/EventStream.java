@@ -40,6 +40,7 @@ import jdk.jfr.internal.Utils;
 import jdk.jfr.internal.consumer.EventDirectoryStream;
 import jdk.jfr.internal.consumer.EventFileStream;
 import jdk.jfr.internal.consumer.FileAccess;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * Represents a stream of events.
@@ -101,6 +102,7 @@ import jdk.jfr.internal.consumer.FileAccess;
  *
  * @since 14
  */
+@AnnotatedFor({"pathtofile"})
 public interface EventStream extends AutoCloseable {
     /**
      * Creates a stream from the repository of the current Java Virtual Machine

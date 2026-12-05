@@ -26,6 +26,7 @@
 package java.nio.channels;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.file.*;
@@ -114,7 +115,7 @@ import java.util.Collections;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning"})
+@AnnotatedFor({"interning", "pathtofile"})
 public abstract @UsesObjectEquals class AsynchronousFileChannel
     implements AsynchronousChannel
 {
@@ -253,7 +254,7 @@ public abstract @UsesObjectEquals class AsynchronousFileChannel
      *          SecurityManager#checkWrite(String)} method is invoked to check
      *          write access if the file is opened for writing
      */
-    public static AsynchronousFileChannel open(Path file,
+    public static AsynchronousFileChannel open(@MaybeToFileSupported Path file,
                                                Set<? extends OpenOption> options,
                                                ExecutorService executor,
                                                FileAttribute<?>... attrs)
@@ -314,7 +315,7 @@ public abstract @UsesObjectEquals class AsynchronousFileChannel
      *          SecurityManager#checkWrite(String)} method is invoked to check
      *          write access if the file is opened for writing
      */
-    public static AsynchronousFileChannel open(Path file, OpenOption... options)
+    public static AsynchronousFileChannel open(@MaybeToFileSupported Path file, OpenOption... options)
         throws IOException
     {
         Set<OpenOption> set;
