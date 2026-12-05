@@ -40,7 +40,6 @@ import jdk.jfr.internal.Utils;
 import jdk.jfr.internal.consumer.EventDirectoryStream;
 import jdk.jfr.internal.consumer.EventFileStream;
 import jdk.jfr.internal.consumer.FileAccess;
-import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -153,7 +152,7 @@ public interface EventStream extends AutoCloseable {
      *         {@code checkRead} method denies read access to the directory, or
      *         files in the directory.
      */
-    public static EventStream openRepository(@MaybeToFileSupported Path directory) throws IOException {
+    public static EventStream openRepository(Path directory) throws IOException {
         Objects.requireNonNull(directory, "directory");
         @SuppressWarnings("removal")
         AccessControlContext acc = AccessController.getContext();
@@ -185,7 +184,7 @@ public interface EventStream extends AutoCloseable {
      *         {@code checkRead} method denies read access to the file
      */
     @SuppressWarnings("removal")
-    static EventStream openFile(@MaybeToFileSupported Path file) throws IOException {
+    static EventStream openFile(Path file) throws IOException {
         Objects.requireNonNull(file, "file");
         return new EventFileStream(AccessController.getContext(), file);
     }

@@ -47,7 +47,6 @@ import jdk.jfr.internal.consumer.FileAccess;
 import jdk.jfr.internal.consumer.ParserState;
 import jdk.jfr.internal.consumer.RecordingInput;
 import jdk.jfr.internal.consumer.filter.ChunkWriter;
-import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -84,7 +83,7 @@ public final class RecordingFile implements Closeable {
      * @throws SecurityException if a security manager exists and its
      *         {@code checkRead} method denies read access to the file.
      */
-    public RecordingFile(@MaybeToFileSupported Path file) throws IOException {
+    public RecordingFile(Path file) throws IOException {
         Objects.requireNonNull(file, "file");
         this.file = file.toFile();
         this.input = new RecordingInput(this.file, FileAccess.UNPRIVILEGED);
@@ -237,7 +236,7 @@ public final class RecordingFile implements Closeable {
      *
      * @since 19
      */
-    public void write(@MaybeToFileSupported Path destination, Predicate<RecordedEvent> filter) throws IOException {
+    public void write(Path destination, Predicate<RecordedEvent> filter) throws IOException {
         Objects.requireNonNull(destination, "destination");
         Objects.requireNonNull(filter, "filter");
         try (ChunkWriter cw = new ChunkWriter(file.toPath(), destination, filter)) {
@@ -269,7 +268,7 @@ public final class RecordingFile implements Closeable {
      * @throws SecurityException if a security manager exists and its
      *         {@code checkRead} method denies read access to the file.
      */
-    public static List<RecordedEvent> readAllEvents(@MaybeToFileSupported Path path) throws IOException {
+    public static List<RecordedEvent> readAllEvents(Path path) throws IOException {
         Objects.requireNonNull(path, "path");
         try (RecordingFile r = new RecordingFile(path)) {
             List<RecordedEvent> list = new ArrayList<>();
