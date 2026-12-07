@@ -221,7 +221,7 @@ public class ElementFilter {
     }
 
     // Assumes targetKinds and E are sensible.
-    private static <E extends Element> List<E> listFilter(Iterable<? extends Element> elements,
+    private static <E extends Element> @Modifiable @IteratorPolyMod List<E> listFilter(Iterable<? extends Element> elements,
                                                           Set<ElementKind> targetKinds,
                                                           Class<E> clazz) {
         List<E> list = new ArrayList<>();
@@ -233,7 +233,7 @@ public class ElementFilter {
     }
 
     // Assumes targetKinds and E are sensible.
-    private static <E extends Element> Set<E> setFilter(Set<? extends Element> elements,
+    private static <E extends Element> @Modifiable @IteratorPolyMod Set<E> setFilter(Set<? extends Element> elements,
                                                         Set<ElementKind> targetKinds,
                                                         Class<E> clazz) {
         // Return set preserving iteration order of input set.
@@ -296,7 +296,7 @@ public class ElementFilter {
     }
 
     // Assumes directiveKind and D are sensible.
-    private static <D extends Directive> List<D> listFilter(Iterable<? extends Directive> directives,
+    private static <D extends Directive> @Modifiable @IteratorPolyMod List<D> listFilter(Iterable<? extends Directive> directives,
                                                           DirectiveKind directiveKind,
                                                           Class<D> clazz) {
         List<D> list = new ArrayList<>();
