@@ -194,7 +194,7 @@ public class Properties extends Hashtable<Object,Object> {
      * @implNote The initial capacity of a {@code Properties} object created
      * with this constructor is unspecified.
      */
-    public Properties() {
+    public @Modifiable Properties() {
         this(null, 8);
     }
 
@@ -208,7 +208,7 @@ public class Properties extends Hashtable<Object,Object> {
      * @throws IllegalArgumentException if the initial capacity is less than
      *         zero.
      */
-    public Properties(int initialCapacity) {
+    public @Modifiable Properties(int initialCapacity) {
         this(null, initialCapacity);
     }
 
@@ -220,7 +220,7 @@ public class Properties extends Hashtable<Object,Object> {
      *
      * @param   defaults   the defaults.
      */
-    public Properties(Properties defaults) {
+    public @Modifiable Properties(Properties defaults) {
         this(defaults, 8);
     }
 

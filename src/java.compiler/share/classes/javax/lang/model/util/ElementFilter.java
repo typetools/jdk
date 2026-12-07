@@ -25,6 +25,10 @@
 
 package javax.lang.model.util;
 
+import org.checkerframework.checker.modifiability.qual.IteratorPolyMod;
+import org.checkerframework.checker.modifiability.qual.Modifiable;
+import org.checkerframework.framework.qual.AnnotatedFor;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -57,6 +61,7 @@ import javax.lang.model.element.ModuleElement.UsesDirective;
  *
  * @since 1.6
  */
+@AnnotatedFor({"modifiability"})
 public class ElementFilter {
     private ElementFilter() {} // Do not instantiate.
 
@@ -89,7 +94,7 @@ public class ElementFilter {
      * {@return a list of fields in {@code elements}}
      * @param elements the elements to filter
      */
-    public static List<VariableElement>
+    public static @Modifiable @IteratorPolyMod List<VariableElement>
             fieldsIn(Iterable<? extends Element> elements) {
         return listFilter(elements, FIELD_KINDS, VariableElement.class);
     }
@@ -98,7 +103,7 @@ public class ElementFilter {
      * {@return a set of fields in {@code elements}}
      * @param elements the elements to filter
      */
-    public static Set<VariableElement>
+    public static @Modifiable @IteratorPolyMod Set<VariableElement>
             fieldsIn(Set<? extends Element> elements) {
         return setFilter(elements, FIELD_KINDS, VariableElement.class);
     }
@@ -108,7 +113,7 @@ public class ElementFilter {
      * @param elements the elements to filter
      * @since 16
      */
-    public static List<RecordComponentElement>
+    public static @Modifiable @IteratorPolyMod List<RecordComponentElement>
         recordComponentsIn(Iterable<? extends Element> elements) {
         return listFilter(elements, RECORD_COMPONENT_KIND, RecordComponentElement.class);
     }
@@ -118,7 +123,7 @@ public class ElementFilter {
      * @param elements the elements to filter
      * @since 16
      */
-    public static Set<RecordComponentElement>
+    public static @Modifiable @IteratorPolyMod Set<RecordComponentElement>
     recordComponentsIn(Set<? extends Element> elements) {
         return setFilter(elements, RECORD_COMPONENT_KIND, RecordComponentElement.class);
     }
@@ -127,7 +132,7 @@ public class ElementFilter {
      * {@return a list of constructors in {@code elements}}
      * @param elements the elements to filter
      */
-    public static List<ExecutableElement>
+    public static @Modifiable @IteratorPolyMod List<ExecutableElement>
             constructorsIn(Iterable<? extends Element> elements) {
         return listFilter(elements, CONSTRUCTOR_KIND, ExecutableElement.class);
     }
@@ -136,7 +141,7 @@ public class ElementFilter {
      * {@return a set of constructors in {@code elements}}
      * @param elements the elements to filter
      */
-    public static Set<ExecutableElement>
+    public static @Modifiable @IteratorPolyMod Set<ExecutableElement>
             constructorsIn(Set<? extends Element> elements) {
         return setFilter(elements, CONSTRUCTOR_KIND, ExecutableElement.class);
     }
@@ -145,7 +150,7 @@ public class ElementFilter {
      * {@return a list of methods in {@code elements}}
      * @param elements the elements to filter
      */
-    public static List<ExecutableElement>
+    public static @Modifiable @IteratorPolyMod List<ExecutableElement>
             methodsIn(Iterable<? extends Element> elements) {
         return listFilter(elements, METHOD_KIND, ExecutableElement.class);
     }
@@ -154,7 +159,7 @@ public class ElementFilter {
      * {@return a set of methods in {@code elements}}
      * @param elements the elements to filter
      */
-    public static Set<ExecutableElement>
+    public static @Modifiable @IteratorPolyMod Set<ExecutableElement>
             methodsIn(Set<? extends Element> elements) {
         return setFilter(elements, METHOD_KIND, ExecutableElement.class);
     }
@@ -163,7 +168,7 @@ public class ElementFilter {
      * {@return a list of classes and interfaces in {@code elements}}
      * @param elements the elements to filter
      */
-    public static List<TypeElement>
+    public static @Modifiable @IteratorPolyMod List<TypeElement>
             typesIn(Iterable<? extends Element> elements) {
         return listFilter(elements, TYPE_KINDS, TypeElement.class);
     }
@@ -172,7 +177,7 @@ public class ElementFilter {
      * {@return a set of types in {@code elements}}
      * @param elements the elements to filter
      */
-    public static Set<TypeElement>
+    public static @Modifiable @IteratorPolyMod Set<TypeElement>
             typesIn(Set<? extends Element> elements) {
         return setFilter(elements, TYPE_KINDS, TypeElement.class);
     }
@@ -181,7 +186,7 @@ public class ElementFilter {
      * {@return a list of packages in {@code elements}}
      * @param elements the elements to filter
      */
-    public static List<PackageElement>
+    public static @Modifiable @IteratorPolyMod List<PackageElement>
             packagesIn(Iterable<? extends Element> elements) {
         return listFilter(elements, PACKAGE_KIND, PackageElement.class);
     }
@@ -190,7 +195,7 @@ public class ElementFilter {
      * {@return a set of packages in {@code elements}}
      * @param elements the elements to filter
      */
-    public static Set<PackageElement>
+    public static @Modifiable @IteratorPolyMod Set<PackageElement>
             packagesIn(Set<? extends Element> elements) {
         return setFilter(elements, PACKAGE_KIND, PackageElement.class);
     }
@@ -200,7 +205,7 @@ public class ElementFilter {
      * @param elements the elements to filter
      * @since 9
      */
-    public static List<ModuleElement>
+    public static @Modifiable @IteratorPolyMod List<ModuleElement>
             modulesIn(Iterable<? extends Element> elements) {
         return listFilter(elements, MODULE_KIND, ModuleElement.class);
     }
@@ -210,7 +215,7 @@ public class ElementFilter {
      * @param elements the elements to filter
      * @since 9
      */
-    public static Set<ModuleElement>
+    public static @Modifiable @IteratorPolyMod Set<ModuleElement>
             modulesIn(Set<? extends Element> elements) {
         return setFilter(elements, MODULE_KIND, ModuleElement.class);
     }
@@ -245,7 +250,7 @@ public class ElementFilter {
      * @param directives the directives to filter
      * @since 9
      */
-    public static List<ExportsDirective>
+    public static @Modifiable @IteratorPolyMod List<ExportsDirective>
             exportsIn(Iterable<? extends Directive> directives) {
         return listFilter(directives, DirectiveKind.EXPORTS, ExportsDirective.class);
     }
@@ -255,7 +260,7 @@ public class ElementFilter {
      * @param directives the directives to filter
      * @since 9
      */
-    public static List<OpensDirective>
+    public static @Modifiable @IteratorPolyMod List<OpensDirective>
             opensIn(Iterable<? extends Directive> directives) {
         return listFilter(directives, DirectiveKind.OPENS, OpensDirective.class);
     }
@@ -265,7 +270,7 @@ public class ElementFilter {
      * @param directives the directives to filter
      * @since 9
      */
-    public static List<ProvidesDirective>
+    public static @Modifiable @IteratorPolyMod List<ProvidesDirective>
             providesIn(Iterable<? extends Directive> directives) {
         return listFilter(directives, DirectiveKind.PROVIDES, ProvidesDirective.class);
     }
@@ -275,7 +280,7 @@ public class ElementFilter {
      * @param directives the directives to filter
      * @since 9
      */
-    public static List<RequiresDirective>
+    public static @Modifiable @IteratorPolyMod List<RequiresDirective>
             requiresIn(Iterable<? extends Directive> directives) {
         return listFilter(directives, DirectiveKind.REQUIRES, RequiresDirective.class);
     }
@@ -285,7 +290,7 @@ public class ElementFilter {
      * @param directives the directives to filter
      * @since 9
      */
-    public static List<UsesDirective>
+    public static @Modifiable @IteratorPolyMod List<UsesDirective>
             usesIn(Iterable<? extends Directive> directives) {
         return listFilter(directives, DirectiveKind.USES, UsesDirective.class);
     }
