@@ -25,6 +25,7 @@
 
 package java.util;
 
+import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.modifiability.qual.Growable;
 import org.checkerframework.checker.modifiability.qual.IteratorPolyMod;
@@ -178,7 +179,7 @@ public class Properties extends Hashtable<Object,Object> {
      *
      * @serial
      */
-    protected volatile Properties defaults;
+    protected volatile @Nullable Properties defaults;
 
     /**
      * Properties does not store values in its inherited Hashtable, but instead
@@ -194,7 +195,7 @@ public class Properties extends Hashtable<Object,Object> {
      * @implNote The initial capacity of a {@code Properties} object created
      * with this constructor is unspecified.
      */
-    public Properties() {
+    public @Modifiable Properties() {
         this(null, 8);
     }
 
@@ -208,7 +209,7 @@ public class Properties extends Hashtable<Object,Object> {
      * @throws IllegalArgumentException if the initial capacity is less than
      *         zero.
      */
-    public Properties(int initialCapacity) {
+    public @Modifiable Properties(@NonNegative int initialCapacity) {
         this(null, initialCapacity);
     }
 
@@ -220,11 +221,11 @@ public class Properties extends Hashtable<Object,Object> {
      *
      * @param   defaults   the defaults.
      */
-    public Properties(Properties defaults) {
+    public @Modifiable Properties(@Nullable Properties defaults) {
         this(defaults, 8);
     }
 
-    private Properties(Properties defaults, int initialCapacity) {
+    private Properties(@Nullable Properties defaults, @NonNegative int initialCapacity) {
         // use package-private constructor to
         // initialize unused fields with dummy values
         super((Void) null);
