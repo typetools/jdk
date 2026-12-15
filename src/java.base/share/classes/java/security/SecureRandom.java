@@ -25,6 +25,7 @@
 
 package java.security;
 
+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
@@ -152,12 +153,12 @@ import java.util.regex.Pattern;
  * @since 1.1
  */
 
-@AnnotatedFor({"signedness"})
+@AnnotatedFor({"randomsetseed", "signedness"})
 @RandomGeneratorProperties(
         name = "SecureRandom",
         isStochastic = true
 )
-public class SecureRandom extends java.util.Random {
+public @SettableSeed class SecureRandom extends java.util.Random {
 
     private static final Debug pdebug =
                         Debug.getInstance("provider", "Provider");

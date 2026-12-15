@@ -29,6 +29,7 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.index.qual.Positive;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
@@ -84,7 +85,7 @@ import jdk.internal.misc.Unsafe;
  * @author  Frank Yellin
  * @since   1.0
  */
-@AnnotatedFor({"index", "interning", "lock", "nullness", "signedness"})
+@AnnotatedFor({"index", "interning", "lock", "nullness", "randomsetseed", "signedness"})
 @RandomGeneratorProperties(
         name = "Random",
         i = 48, j = 0, k = 0,
@@ -322,7 +323,7 @@ public @UsesObjectEquals class Random implements RandomGenerator, java.io.Serial
      * the seed of the random number generator to a value very likely
      * to be distinct from any other invocation of this constructor.
      */
-    public Random() {
+    public @SettableSeed Random() {
         this(seedUniquifier() ^ System.nanoTime());
     }
 
@@ -358,7 +359,7 @@ public @UsesObjectEquals class Random implements RandomGenerator, java.io.Serial
      * @param seed the initial seed
      * @see   #setSeed(long)
      */
-    public Random(long seed) {
+    public @SettableSeed Random(long seed) {
         if (getClass() == Random.class)
             this.seed = new AtomicLong(initialScramble(seed));
         else {
@@ -408,7 +409,7 @@ public @UsesObjectEquals class Random implements RandomGenerator, java.io.Serial
      * @throws UnsupportedOperationException if the {@code setSeed}
      *         operation is not supported by this random number generator
      */
-    public synchronized void setSeed(@GuardSatisfied Random this, long seed) {
+    public synchronized void setSeed(@GuardSatisfied @SettableSeed Random this, long seed) {
         this.seed.set(initialScramble(seed));
         haveNextNextGaussian = false;
     }
