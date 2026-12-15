@@ -63,6 +63,8 @@ import jdk.jfr.internal.management.ManagementSupport;
 import jdk.jfr.internal.management.StreamBarrier;
 import jdk.management.jfr.DiskRepository.DiskChunk;
 import jdk.jfr.internal.management.EventByteStream;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * An implementation of an {@link EventStream} that can serialize events over
@@ -94,6 +96,7 @@ import jdk.jfr.internal.management.EventByteStream;
  *
  * @since 16
  */
+@AnnotatedFor({"pathtofile"})
 public final class RemoteRecordingStream implements EventStream {
     private static final String ENABLED = "enabled";
 
@@ -205,7 +208,7 @@ public final class RemoteRecordingStream implements EventStream {
      *                           {@code checkRead} method denies read access to the
      *                           directory, or files in the directory.
      */
-    public RemoteRecordingStream(MBeanServerConnection connection, Path directory) throws IOException {
+    public RemoteRecordingStream(MBeanServerConnection connection, @MaybeToFileSupported Path directory) throws IOException {
         this(connection, directory, false);
     }
 
@@ -655,7 +658,7 @@ public final class RemoteRecordingStream implements EventStream {
      *
      * @since 17
      */
-    public void dump(Path destination) throws IOException {
+    public void dump(@MaybeToFileSupported Path destination) throws IOException {
         Objects.requireNonNull(destination, "destination");
         long id = -1;
         try {

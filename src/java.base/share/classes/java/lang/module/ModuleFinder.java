@@ -40,6 +40,8 @@ import java.util.Set;
 
 import jdk.internal.module.ModulePath;
 import jdk.internal.module.SystemModuleFinders;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A finder of modules. A {@code ModuleFinder} is used to find modules during
@@ -79,6 +81,7 @@ import jdk.internal.module.SystemModuleFinders;
  * @since 9
  */
 
+@AnnotatedFor({"pathtofile"})
 public interface ModuleFinder {
 
     /**
@@ -291,7 +294,7 @@ public interface ModuleFinder {
      *
      * @return A {@code ModuleFinder} that locates modules on the file system
      */
-    static ModuleFinder of(Path... entries) {
+    static ModuleFinder of(@MaybeToFileSupported Path... entries) {
         // special case zero entries
         if (entries.length == 0) {
             return new ModuleFinder() {

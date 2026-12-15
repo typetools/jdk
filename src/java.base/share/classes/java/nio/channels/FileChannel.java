@@ -30,6 +30,7 @@ import org.checkerframework.checker.index.qual.IndexOrHigh;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.mustcall.qual.NotOwning;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.io.IOException;
@@ -168,7 +169,7 @@ import jdk.internal.javac.PreviewFeature;
  * @since 1.4
  */
 
-@AnnotatedFor({"index", "mustcall", "nullness"})
+@AnnotatedFor({"index", "mustcall", "nullness", "pathtofile"})
 public abstract class FileChannel
     extends AbstractInterruptibleChannel
     implements SeekableByteChannel, GatheringByteChannel, ScatteringByteChannel
@@ -308,7 +309,7 @@ public abstract class FileChannel
      *
      * @since   1.7
      */
-    public static FileChannel open(Path path,
+    public static FileChannel open(@MaybeToFileSupported Path path,
                                    Set<? extends OpenOption> options,
                                    FileAttribute<?>... attrs)
         throws IOException
@@ -364,7 +365,7 @@ public abstract class FileChannel
      *
      * @since   1.7
      */
-    public static FileChannel open(Path path, OpenOption... options)
+    public static FileChannel open(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         Set<OpenOption> set;

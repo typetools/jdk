@@ -30,6 +30,7 @@ import org.checkerframework.checker.interning.qual.Interned;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.lock.qual.ReleasesNoLocks;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
 import org.checkerframework.checker.regex.qual.Regex;
 import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.SideEffectFree;
@@ -161,7 +162,7 @@ import jdk.internal.util.StaticProperty;
 "return null in the case of an IO error (instead of throwing IOException).",
 "EnsuresNonNullIf(expression={\"list()\",\"list(FilenameFilter)\",\"listFiles()\",\"listFiles(FilenameFilter)\",\"listFiles(FileFilter)\"}, result=true)\""
 })
-@AnnotatedFor({"index", "interning", "lock", "nullness"})
+@AnnotatedFor({"index", "interning", "lock", "nullness", "pathtofile"})
 public class File
     implements Serializable, Comparable<File>
 {
@@ -2465,7 +2466,7 @@ public class File
      * @see Path#toFile
      */
     @SideEffectFree
-    public Path toPath() {
+    public @ToFileSupported Path toPath() {
         Path result = filePath;
         if (result == null) {
             synchronized (this) {

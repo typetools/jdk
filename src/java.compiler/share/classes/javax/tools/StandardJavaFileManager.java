@@ -33,6 +33,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * File manager based on {@link File java.io.File} and {@link Path java.nio.file.Path}.
@@ -157,6 +159,7 @@ import java.util.List;
  *
  * @since 1.6
  */
+@AnnotatedFor({"pathtofile"})
 public interface StandardJavaFileManager extends JavaFileManager {
 
     /**
@@ -204,7 +207,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      * @since 13
      */
     default Iterable<? extends JavaFileObject> getJavaFileObjectsFromPaths(
-            Collection<? extends Path> paths) {
+            Collection<? extends @MaybeToFileSupported Path> paths) {
         return getJavaFileObjectsFromFiles(asFiles(paths));
     }
 
@@ -233,7 +236,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      */
     @Deprecated(since = "13")
     default Iterable<? extends JavaFileObject> getJavaFileObjectsFromPaths(
-            Iterable<? extends Path> paths) {
+            Iterable<? extends @MaybeToFileSupported Path> paths) {
         return getJavaFileObjectsFromPaths(asCollection(paths));
     }
 
@@ -277,7 +280,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      *
      * @since 9
      */
-    default Iterable<? extends JavaFileObject> getJavaFileObjects(Path... paths) {
+    default Iterable<? extends JavaFileObject> getJavaFileObjects(@MaybeToFileSupported Path... paths) {
         return getJavaFileObjectsFromPaths(Arrays.asList(paths));
     }
 
@@ -355,7 +358,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      *
      * @since 9
      */
-    default void setLocationFromPaths(Location location, Collection<? extends Path> paths)
+    default void setLocationFromPaths(Location location, Collection<? extends @MaybeToFileSupported Path> paths)
             throws IOException {
         setLocation(location, asFiles(paths));
     }
@@ -392,7 +395,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      * @since 9
      */
     default void setLocationForModule(Location location, String moduleName,
-            Collection<? extends Path> paths) throws IOException {
+            Collection<? extends @MaybeToFileSupported Path> paths) throws IOException {
         throw new UnsupportedOperationException();
     }
 
@@ -428,7 +431,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      * @see #setLocationFromPaths
      * @since 9
      */
-    default Iterable<? extends Path> getLocationAsPaths(Location location) {
+    default Iterable<? extends @MaybeToFileSupported Path> getLocationAsPaths(Location location) {
         return asPaths(getLocation(location));
     }
 
@@ -450,7 +453,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
      *
      * @since 9
      */
-    default Path asPath(FileObject file) {
+    default @MaybeToFileSupported Path asPath(FileObject file) {
         throw new UnsupportedOperationException();
     }
 
@@ -467,7 +470,7 @@ public interface StandardJavaFileManager extends JavaFileManager {
          * @param more   additional strings to be joined to form the path string
          * @return       the resulting {@code Path}
          */
-        Path getPath(String first, String... more);
+        @MaybeToFileSupported Path getPath(String first, String... more);
     }
 
      /**

@@ -26,6 +26,8 @@
 package java.nio.file;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.file.spi.FileSystemProvider;
@@ -44,7 +46,7 @@ import java.net.URI;
  * @see Path
  */
 
-@AnnotatedFor({"interning"})
+@AnnotatedFor({"interning", "pathtofile"})
 public final @UsesObjectEquals class Paths {
     private Paths() { }
 
@@ -69,7 +71,7 @@ public final @UsesObjectEquals class Paths {
      * @see FileSystem#getPath
      * @see Path#of(String,String...)
      */
-    public static Path get(String first, String... more) {
+    public static @ToFileSupported Path get(String first, String... more) {
         return Path.of(first, more);
     }
 
@@ -98,7 +100,7 @@ public final @UsesObjectEquals class Paths {
      *
      * @see Path#of(URI)
      */
-    public static Path get(URI uri) {
+    public static @MaybeToFileSupported Path get(URI uri) {
         return Path.of(uri);
     }
 }

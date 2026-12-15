@@ -37,6 +37,8 @@ import java.util.Objects;
 
 import jdk.jfr.internal.JVMSupport;
 import jdk.jfr.internal.jfc.JFC;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A collection of settings and metadata describing the configuration.
@@ -48,6 +50,7 @@ import jdk.jfr.internal.jfc.JFC;
  *
  * @since 9
  */
+@AnnotatedFor({"pathtofile"})
 public final class Configuration {
     private final Map<String, String> settings;
     private final String label;
@@ -142,7 +145,7 @@ public final class Configuration {
      * @see java.io.File#getPath()
      * @see java.lang.SecurityManager#checkRead(java.lang.String)
      */
-    public static Configuration create(Path path) throws IOException, ParseException {
+    public static Configuration create(@MaybeToFileSupported Path path) throws IOException, ParseException {
         Objects.requireNonNull(path, "path");
         JVMSupport.ensureWithIOException();
         try (Reader reader = Files.newBufferedReader(path)) {

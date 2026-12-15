@@ -33,6 +33,9 @@ import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A Unix domain socket address.
@@ -50,6 +53,7 @@ import java.nio.file.Path;
  * @see java.nio.channels.ServerSocketChannel
  * @since 16
  */
+@AnnotatedFor({"pathtofile"})
 public final class UnixDomainSocketAddress extends SocketAddress {
     @java.io.Serial
     static final long serialVersionUID = 92902496589351288L;
@@ -159,7 +163,7 @@ public final class UnixDomainSocketAddress extends SocketAddress {
      *
      * @throws NullPointerException if path is {@code null}
      */
-    public static UnixDomainSocketAddress of(Path path) {
+    public static UnixDomainSocketAddress of(@MaybeToFileSupported Path path) {
         FileSystem fs = path.getFileSystem();
         if (fs != FileSystems.getDefault()) {
             throw new IllegalArgumentException();
@@ -175,7 +179,7 @@ public final class UnixDomainSocketAddress extends SocketAddress {
      *
      * @return this address's path
      */
-    public Path getPath() {
+    public @ToFileSupported Path getPath() {
         return path;
     }
 

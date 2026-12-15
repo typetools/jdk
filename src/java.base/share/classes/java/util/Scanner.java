@@ -34,6 +34,7 @@ import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.common.returnsreceiver.qual.This;
 import org.checkerframework.common.value.qual.IntRange;
@@ -329,7 +330,7 @@ import sun.util.locale.provider.ResourceBundleBasedAdapter;
  *
  * @since   1.5
  */
-@AnnotatedFor({"index", "interning", "lock", "mustcall", "nullness", "signedness"})
+@AnnotatedFor({"index", "interning", "lock", "mustcall", "nullness", "signedness", "pathtofile"})
 public final @UsesObjectEquals class Scanner implements Iterator<String>, Closeable {
 
     // Internal buffer used to hold input
@@ -738,7 +739,7 @@ public final @UsesObjectEquals class Scanner implements Iterator<String>, Closea
      *
      * @since   1.7
      */
-    public Scanner(Path source)
+    public Scanner(@MaybeToFileSupported Path source)
         throws IOException
     {
         this(Files.newInputStream(source));
@@ -760,7 +761,7 @@ public final @UsesObjectEquals class Scanner implements Iterator<String>, Closea
      *          if the specified encoding is not found
      * @since   1.7
      */
-    public Scanner(Path source, String charsetName) throws IOException {
+    public Scanner(@MaybeToFileSupported Path source, String charsetName) throws IOException {
         this(Objects.requireNonNull(source), toCharset(charsetName));
     }
 
@@ -778,7 +779,7 @@ public final @UsesObjectEquals class Scanner implements Iterator<String>, Closea
      *          if an I/O error occurs opening the source
      * @since   10
      */
-    public Scanner(Path source, Charset charset)  throws IOException {
+    public Scanner(@MaybeToFileSupported Path source, Charset charset)  throws IOException {
         this(makeReadable(source, charset));
     }
 

@@ -28,6 +28,9 @@ package java.nio.file;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
 import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.dataflow.qual.SideEffectsOnly;
@@ -106,7 +109,7 @@ import java.util.Objects;
  * @since 1.7
  */
 
-@AnnotatedFor({"nullness"})
+@AnnotatedFor({"nullness", "pathtofile"})
 public interface Path
     extends Comparable<Path>, Iterable<Path>, Watchable
 {
@@ -155,7 +158,7 @@ public interface Path
      * @since 11
      */
     @SideEffectFree
-    public static Path of(String first, String... more) {
+    public static @ToFileSupported Path of(String first, String... more) {
         return FileSystems.getDefault().getPath(first, more);
     }
 
@@ -206,7 +209,7 @@ public interface Path
      * @since 11
      */
     @SideEffectFree
-    public static Path of(URI uri) {
+    public static @MaybeToFileSupported Path of(URI uri) {
         String scheme =  uri.getScheme();
         if (scheme == null)
             throw new IllegalArgumentException("Missing scheme");
@@ -231,7 +234,7 @@ public interface Path
      * @return  the file system that created this object
      */
     @Pure
-    FileSystem getFileSystem();
+    @PolyToFileSupported FileSystem getFileSystem(@PolyToFileSupported Path this);
 
     /**
      * Tells whether or not this path is absolute.
@@ -252,7 +255,7 @@ public interface Path
      *          or {@code null}
      */
     @Pure
-    @Nullable Path getRoot();
+    @Nullable @PolyToFileSupported Path getRoot(@PolyToFileSupported Path this);
 
     /**
      * Returns the name of the file or directory denoted by this path as a
@@ -263,7 +266,7 @@ public interface Path
      *          {@code null} if this path has zero elements
      */
     @Pure
-    @Nullable Path getFileName();
+    @Nullable @PolyToFileSupported Path getFileName(@PolyToFileSupported Path this);
 
     /**
      * Returns the <em>parent path</em>, or {@code null} if this path does not
@@ -289,7 +292,7 @@ public interface Path
      * @return  a path representing the path's parent
      */
     @Pure
-    @Nullable Path getParent();
+    @Nullable @PolyToFileSupported Path getParent(@PolyToFileSupported Path this);
 
     /**
      * Returns the number of name elements in the path.
@@ -319,7 +322,7 @@ public interface Path
      *          elements
      */
     @Pure
-    Path getName(int index);
+    @PolyToFileSupported Path getName(@PolyToFileSupported Path this, int index);
 
     /**
      * Returns a relative {@code Path} that is a subsequence of the name
@@ -347,7 +350,7 @@ public interface Path
      *          equal to {@code beginIndex}, or larger than the number of elements.
      */
     @SideEffectFree
-    Path subpath(int beginIndex, int endIndex);
+    @PolyToFileSupported Path subpath(@PolyToFileSupported Path this, int beginIndex, int endIndex);
 
     /**
      * Tests if this path starts with the given path.
@@ -373,7 +376,7 @@ public interface Path
      *          {@code false}
      */
     @Pure
-    boolean startsWith(Path other);
+    boolean startsWith(@MaybeToFileSupported Path other);
 
     /**
      * Tests if this path starts with a {@code Path}, constructed by converting
@@ -428,7 +431,7 @@ public interface Path
      *          {@code false}
      */
     @Pure
-    boolean endsWith(Path other);
+    boolean endsWith(@MaybeToFileSupported Path other);
 
     /**
      * Tests if this path ends with a {@code Path}, constructed by converting
@@ -486,7 +489,7 @@ public interface Path
      * @see #toRealPath
      */
     @SideEffectFree
-    Path normalize();
+    @PolyToFileSupported Path normalize(@PolyToFileSupported Path this);
 
     // -- resolution and relativization --
 
@@ -512,7 +515,7 @@ public interface Path
      * @see #relativize
      */
     @SideEffectFree
-    Path resolve(Path other);
+    @PolyToFileSupported Path resolve(@PolyToFileSupported Path this, @PolyToFileSupported Path other);
 
     /**
      * Converts a given path string to a {@code Path} and resolves it against
@@ -539,7 +542,7 @@ public interface Path
      * @see FileSystem#getPath
      */
     @SideEffectFree
-    default Path resolve(String other) {
+    default @PolyToFileSupported Path resolve(@PolyToFileSupported Path this, String other) {
         return resolve(getFileSystem().getPath(other));
     }
 
@@ -571,7 +574,7 @@ public interface Path
      * @see #resolve(Path)
      */
     @SideEffectFree
-    default Path resolveSibling(Path other) {
+    default @PolyToFileSupported Path resolveSibling(@PolyToFileSupported Path this, @PolyToFileSupported Path other) {
         if (other == null)
             throw new NullPointerException();
         Path parent = getParent();
@@ -600,7 +603,7 @@ public interface Path
      * @see FileSystem#getPath
      */
     @SideEffectFree
-    default Path resolveSibling(String other) {
+    default @PolyToFileSupported Path resolveSibling(@PolyToFileSupported Path this, String other) {
         return resolveSibling(getFileSystem().getPath(other));
     }
 
@@ -646,7 +649,7 @@ public interface Path
      *          against this path
      */
     @SideEffectFree
-    Path relativize(Path other);
+    @PolyToFileSupported Path relativize(@PolyToFileSupported Path this, @PolyToFileSupported Path other);
 
     /**
      * Returns a URI to represent this path.
@@ -724,7 +727,7 @@ public interface Path
      *          system property {@code user.dir}
      */
     @SideEffectFree
-    Path toAbsolutePath();
+    @PolyToFileSupported Path toAbsolutePath(@PolyToFileSupported Path this);
 
     /**
      * Returns the <em>real</em> path of an existing file.
@@ -771,7 +774,7 @@ public interface Path
      *          system property {@code user.dir}
      */
     @SideEffectFree
-    Path toRealPath(LinkOption... options) throws IOException;
+    @PolyToFileSupported Path toRealPath(@PolyToFileSupported Path this, LinkOption... options) throws IOException;
 
     /**
      * Returns a {@link File} object representing this path. Where this {@code
@@ -799,7 +802,7 @@ public interface Path
      *          if this {@code Path} is not associated with the default provider
      */
     @SideEffectFree
-    default File toFile() {
+    default File toFile(@ToFileSupported Path this) {
         if (getFileSystem() == FileSystems.getDefault()) {
             return new File(toString());
         } else {
@@ -951,7 +954,7 @@ public interface Path
      */
     @SideEffectFree
     @Override
-    default Iterator<Path> iterator() {
+    default Iterator<@PolyToFileSupported Path> iterator(@PolyToFileSupported Path this) {
         return new Iterator<>() {
             private int i = 0;
 
@@ -1000,7 +1003,7 @@ public interface Path
      */
     @Pure
     @Override
-    int compareTo(Path other);
+    int compareTo(@MaybeToFileSupported Path other);
 
     /**
      * Tests this path for equality with the given object.

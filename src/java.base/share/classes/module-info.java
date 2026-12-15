@@ -93,6 +93,7 @@ module java.base {
     exports org.checkerframework.checker.nonempty.qual;
     exports org.checkerframework.checker.nullness.qual;
     exports org.checkerframework.checker.optional.qual;
+    exports org.checkerframework.checker.pathtofile.qual;
     exports org.checkerframework.checker.propkey.qual;
     exports org.checkerframework.checker.regex.qual;
     exports org.checkerframework.checker.signature.qual;

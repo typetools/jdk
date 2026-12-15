@@ -26,6 +26,7 @@
 package java.nio.file;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -34,7 +35,7 @@ import org.checkerframework.framework.qual.AnnotatedFor;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning"})
+@AnnotatedFor({"interning", "pathtofile"})
 public final @UsesObjectEquals class StandardWatchEventKinds {
     private StandardWatchEventKinds() { }
 
@@ -59,8 +60,8 @@ public final @UsesObjectEquals class StandardWatchEventKinds {
      * or renamed into the directory. The event {@link WatchEvent#count count}
      * for this event is always {@code 1}.
      */
-    public static final WatchEvent.Kind<Path> ENTRY_CREATE =
-        new StdWatchEventKind<Path>("ENTRY_CREATE", Path.class);
+    public static final WatchEvent.Kind<@MaybeToFileSupported Path> ENTRY_CREATE =
+        new StdWatchEventKind<@MaybeToFileSupported Path>("ENTRY_CREATE", Path.class);
 
     /**
      * Directory entry deleted.
@@ -70,8 +71,8 @@ public final @UsesObjectEquals class StandardWatchEventKinds {
      * the directory. The event {@link WatchEvent#count count} for this event
      * is always {@code 1}.
      */
-    public static final WatchEvent.Kind<Path> ENTRY_DELETE =
-        new StdWatchEventKind<Path>("ENTRY_DELETE", Path.class);
+    public static final WatchEvent.Kind<@MaybeToFileSupported Path> ENTRY_DELETE =
+        new StdWatchEventKind<@MaybeToFileSupported Path>("ENTRY_DELETE", Path.class);
 
     /**
      * Directory entry modified.
@@ -81,8 +82,8 @@ public final @UsesObjectEquals class StandardWatchEventKinds {
      * modified. The event {@link WatchEvent#count count} for this event is
      * {@code 1} or greater.
      */
-    public static final WatchEvent.Kind<Path> ENTRY_MODIFY =
-        new StdWatchEventKind<Path>("ENTRY_MODIFY", Path.class);
+    public static final WatchEvent.Kind<@MaybeToFileSupported Path> ENTRY_MODIFY =
+        new StdWatchEventKind<@MaybeToFileSupported Path>("ENTRY_MODIFY", Path.class);
 
     private static class StdWatchEventKind<T> implements WatchEvent.Kind<T> {
         private final String name;

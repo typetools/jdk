@@ -31,6 +31,9 @@ import org.checkerframework.checker.mustcall.qual.MustCall;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+import org.checkerframework.checker.pathtofile.qual.ToFileSupported;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.SideEffectFree;
@@ -104,7 +107,7 @@ import sun.nio.cs.UTF_8;
  * @since 1.7
  */
 
-@AnnotatedFor({"interning", "mustcall", "signedness", "nullness"})
+@AnnotatedFor({"interning", "mustcall", "signedness", "nullness", "pathtofile"})
 public final @UsesObjectEquals class Files {
     // buffer size used for reading and writing
     private static final int BUFFER_SIZE = 8192;
@@ -168,7 +171,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the file.
      */
     @ReleasesNoLocks
-    public static InputStream newInputStream(Path path, OpenOption... options)
+    public static InputStream newInputStream(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         return provider(path).newInputStream(path, options);
@@ -237,7 +240,7 @@ public final @UsesObjectEquals class Files {
      *          {@code DELETE_ON_CLOSE} option.
      */
     @ReleasesNoLocks
-    public static OutputStream newOutputStream(Path path, OpenOption... options)
+    public static OutputStream newOutputStream(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         return provider(path).newOutputStream(path, options);
@@ -388,7 +391,7 @@ public final @UsesObjectEquals class Files {
      * @see java.nio.channels.FileChannel#open(Path,Set,FileAttribute[])
      */
     @ReleasesNoLocks
-    public static SeekableByteChannel newByteChannel(Path path,
+    public static SeekableByteChannel newByteChannel(@MaybeToFileSupported Path path,
                                                      Set<? extends OpenOption> options,
                                                      FileAttribute<?>... attrs)
         throws IOException
@@ -436,7 +439,7 @@ public final @UsesObjectEquals class Files {
      * @see java.nio.channels.FileChannel#open(Path,OpenOption[])
      */
     @ReleasesNoLocks
-    public static SeekableByteChannel newByteChannel(Path path, OpenOption... options)
+    public static SeekableByteChannel newByteChannel(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         Set<OpenOption> set;
@@ -495,7 +498,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the directory.
      */
     @ReleasesNoLocks
-    public static @MustCall("close") DirectoryStream<Path> newDirectoryStream(Path dir)
+    public static @MustCall("close") DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@PolyToFileSupported Path dir)
         throws IOException
     {
         return provider(dir).newDirectoryStream(dir, AcceptAllFilter.FILTER);
@@ -551,7 +554,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the directory.
      */
     @ReleasesNoLocks
-    public static @MustCall("close") DirectoryStream<Path> newDirectoryStream(Path dir, String glob)
+    public static @MustCall("close") DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@PolyToFileSupported Path dir, String glob)
         throws IOException
     {
         // avoid creating a matcher if all entries are required.
@@ -629,8 +632,8 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the directory.
      */
     @ReleasesNoLocks
-    public static @MustCall("close") DirectoryStream<Path> newDirectoryStream(Path dir,
-                                                           DirectoryStream.Filter<? super Path> filter)
+    public static @MustCall("close") DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@PolyToFileSupported Path dir,
+                                                           DirectoryStream.Filter<? super @PolyToFileSupported Path> filter)
         throws IOException
     {
         return provider(dir).newDirectoryStream(dir, filter);
@@ -675,7 +678,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check write access to the new file.
      */
     @ReleasesNoLocks
-    public static Path createFile(Path path, FileAttribute<?>... attrs)
+    public static @PolyToFileSupported Path createFile(@PolyToFileSupported Path path, FileAttribute<?>... attrs)
         throws IOException
     {
         newByteChannel(path, DEFAULT_CREATE_OPTIONS, attrs).close();
@@ -718,7 +721,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check write access to the new directory.
      */
     @ReleasesNoLocks
-    public static Path createDirectory(Path dir, FileAttribute<?>... attrs)
+    public static @PolyToFileSupported Path createDirectory(@PolyToFileSupported Path dir, FileAttribute<?>... attrs)
         throws IOException
     {
         provider(dir).createDirectory(dir, attrs);
@@ -770,7 +773,7 @@ public final @UsesObjectEquals class Files {
      *          method to check access to the system property {@code user.dir}
      */
     @ReleasesNoLocks
-    public static Path createDirectories(Path dir, FileAttribute<?>... attrs)
+    public static @PolyToFileSupported Path createDirectories(@PolyToFileSupported Path dir, FileAttribute<?>... attrs)
         throws IOException
     {
         // attempt to create the directory
@@ -896,7 +899,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check write access to the file.
      */
     @ReleasesNoLocks
-    public static Path createTempFile(Path dir,
+    public static @PolyToFileSupported Path createTempFile(@PolyToFileSupported Path dir,
                                       @Nullable String prefix,
                                       @Nullable String suffix,
                                       FileAttribute<?>... attrs)
@@ -943,7 +946,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check write access to the file.
      */
     @ReleasesNoLocks
-    public static Path createTempFile(@Nullable String prefix,
+    public static @ToFileSupported Path createTempFile(@Nullable String prefix,
                                       @Nullable String suffix,
                                       FileAttribute<?>... attrs)
         throws IOException
@@ -997,7 +1000,7 @@ public final @UsesObjectEquals class Files {
      *          directory.
      */
     @ReleasesNoLocks
-    public static Path createTempDirectory(Path dir,
+    public static @PolyToFileSupported Path createTempDirectory(@PolyToFileSupported Path dir,
                                            @Nullable String prefix,
                                            FileAttribute<?>... attrs)
         throws IOException
@@ -1040,7 +1043,7 @@ public final @UsesObjectEquals class Files {
      *          directory.
      */
     @ReleasesNoLocks
-    public static Path createTempDirectory(@Nullable String prefix,
+    public static @ToFileSupported Path createTempDirectory(@Nullable String prefix,
                                            FileAttribute<?>... attrs)
         throws IOException
     {
@@ -1093,7 +1096,7 @@ public final @UsesObjectEquals class Files {
      *          method denies write access to the path of the symbolic link.
      */
     @ReleasesNoLocks
-    public static Path createSymbolicLink(Path link, Path target,
+    public static @PolyToFileSupported Path createSymbolicLink(@PolyToFileSupported Path link, @MaybeToFileSupported Path target,
                                           FileAttribute<?>... attrs)
         throws IOException
     {
@@ -1140,7 +1143,7 @@ public final @UsesObjectEquals class Files {
      *          existing file.
      */
     @ReleasesNoLocks
-    public static Path createLink(Path link, Path existing) throws IOException {
+    public static @PolyToFileSupported Path createLink(@PolyToFileSupported Path link, @MaybeToFileSupported Path existing) throws IOException {
         provider(link).createLink(link, existing);
         return link;
     }
@@ -1181,7 +1184,7 @@ public final @UsesObjectEquals class Files {
      *          is invoked to check delete access to the file
      */
     @ReleasesNoLocks
-    public static void delete(Path path) throws IOException {
+    public static void delete(@MaybeToFileSupported Path path) throws IOException {
         provider(path).delete(path);
     }
 
@@ -1221,7 +1224,7 @@ public final @UsesObjectEquals class Files {
      *          is invoked to check delete access to the file.
      */
     @ReleasesNoLocks
-    public static boolean deleteIfExists(Path path) throws IOException {
+    public static boolean deleteIfExists(@MaybeToFileSupported Path path) throws IOException {
         return provider(path).deleteIfExists(path);
     }
 
@@ -1330,7 +1333,7 @@ public final @UsesObjectEquals class Files {
      *          LinkPermission}{@code ("symbolic")}.
      */
     @ReleasesNoLocks
-    public static Path copy(Path source, Path target, CopyOption... options)
+    public static @PolyToFileSupported Path copy(@MaybeToFileSupported Path source, @PolyToFileSupported Path target, CopyOption... options)
         throws IOException
     {
         FileSystemProvider provider = provider(source);
@@ -1457,7 +1460,7 @@ public final @UsesObjectEquals class Files {
      *          target file.
      */
     @ReleasesNoLocks
-    public static Path move(Path source, Path target, CopyOption... options)
+    public static @PolyToFileSupported Path move(@MaybeToFileSupported Path source, @PolyToFileSupported Path target, CopyOption... options)
         throws IOException
     {
         FileSystemProvider provider = provider(source);
@@ -1500,7 +1503,7 @@ public final @UsesObjectEquals class Files {
      *          granted with the "{@code readlink}" action to read the link.
      */
     @ReleasesNoLocks
-    public static Path readSymbolicLink(Path link) throws IOException {
+    public static @PolyToFileSupported Path readSymbolicLink(@PolyToFileSupported Path link) throws IOException {
         return provider(link).readSymbolicLink(link);
     }
 
@@ -1530,7 +1533,7 @@ public final @UsesObjectEquals class Files {
      *          {@link RuntimePermission}{@code ("getFileStoreAttributes")}
      */
     @ReleasesNoLocks
-    public static FileStore getFileStore(Path path) throws IOException {
+    public static FileStore getFileStore(@MaybeToFileSupported Path path) throws IOException {
         return provider(path).getFileStore(path);
     }
 
@@ -1574,7 +1577,7 @@ public final @UsesObjectEquals class Files {
      * @see java.nio.file.attribute.BasicFileAttributes#fileKey
      */
     @SideEffectFree
-    public static boolean isSameFile(Path path, Path path2) throws IOException {
+    public static boolean isSameFile(@MaybeToFileSupported Path path, @MaybeToFileSupported Path path2) throws IOException {
         return provider(path).isSameFile(path, path2);
     }
 
@@ -1628,7 +1631,7 @@ public final @UsesObjectEquals class Files {
      */
     @ReleasesNoLocks
     @Pure
-    public static long mismatch(Path path, Path path2) throws IOException {
+    public static long mismatch(@MaybeToFileSupported Path path, @MaybeToFileSupported Path path2) throws IOException {
         if (isSameFile(path, path2)) {
             return -1;
         }
@@ -1679,7 +1682,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the file.
      */
     @SideEffectFree
-    public static boolean isHidden(Path path) throws IOException {
+    public static boolean isHidden(@MaybeToFileSupported Path path) throws IOException {
         return provider(path).isHidden(path);
     }
 
@@ -1768,7 +1771,7 @@ public final @UsesObjectEquals class Files {
      *              Format of Internet Message Bodies
      */
     @ReleasesNoLocks
-    public static @Nullable String probeContentType(Path path)
+    public static @Nullable String probeContentType(@MaybeToFileSupported Path path)
         throws IOException
     {
         // try installed file type detectors
@@ -1827,7 +1830,7 @@ public final @UsesObjectEquals class Files {
      *          the attribute view type is not available
      */
     @ReleasesNoLocks
-    public static <V extends @Nullable FileAttributeView> V getFileAttributeView(Path path,
+    public static <V extends @Nullable FileAttributeView> V getFileAttributeView(@MaybeToFileSupported Path path,
                                                                        Class<V> type,
                                                                        LinkOption... options)
     {
@@ -1890,7 +1893,7 @@ public final @UsesObjectEquals class Files {
      *          security manager may be invoked to check for additional permissions.
      */
     @ReleasesNoLocks
-    public static <A extends BasicFileAttributes> A readAttributes(Path path,
+    public static <A extends BasicFileAttributes> A readAttributes(@MaybeToFileSupported Path path,
                                                                    Class<A> type,
                                                                    LinkOption... options)
         throws IOException
@@ -1960,7 +1963,7 @@ public final @UsesObjectEquals class Files {
      *          may be invoked to check for additional permissions.
      */
     @ReleasesNoLocks
-    public static Path setAttribute(Path path, String attribute, Object value,
+    public static @PolyToFileSupported Path setAttribute(@PolyToFileSupported Path path, String attribute, Object value,
                                     LinkOption... options)
         throws IOException
     {
@@ -2022,7 +2025,7 @@ public final @UsesObjectEquals class Files {
      *          may be invoked to check for additional permissions.
      */
     @ReleasesNoLocks
-    public static Object getAttribute(Path path, String attribute,
+    public static Object getAttribute(@MaybeToFileSupported Path path, String attribute,
                                       LinkOption... options)
         throws IOException
     {
@@ -2127,7 +2130,7 @@ public final @UsesObjectEquals class Files {
      *          may be invoked to check for additional permissions.
      */
     @ReleasesNoLocks
-    public static Map<String,Object> readAttributes(Path path, String attributes,
+    public static Map<String,Object> readAttributes(@MaybeToFileSupported Path path, String attributes,
                                                     LinkOption... options)
         throws IOException
     {
@@ -2169,7 +2172,7 @@ public final @UsesObjectEquals class Files {
      *          denies read access to the file.
      */
     @ReleasesNoLocks
-    public static Set<PosixFilePermission> getPosixFilePermissions(Path path,
+    public static Set<PosixFilePermission> getPosixFilePermissions(@MaybeToFileSupported Path path,
                                                                    LinkOption... options)
         throws IOException
     {
@@ -2208,7 +2211,7 @@ public final @UsesObjectEquals class Files {
      *          method denies write access to the file.
      */
     @ReleasesNoLocks
-    public static Path setPosixFilePermissions(Path path,
+    public static @PolyToFileSupported Path setPosixFilePermissions(@PolyToFileSupported Path path,
                                                Set<PosixFilePermission> perms)
         throws IOException
     {
@@ -2247,7 +2250,7 @@ public final @UsesObjectEquals class Files {
      *          denies read access to the file.
      */
     @ReleasesNoLocks
-    public static UserPrincipal getOwner(Path path, LinkOption... options) throws IOException {
+    public static UserPrincipal getOwner(@MaybeToFileSupported Path path, LinkOption... options) throws IOException {
         FileOwnerAttributeView view =
             getFileAttributeView(path, FileOwnerAttributeView.class, options);
         if (view == null)
@@ -2295,7 +2298,7 @@ public final @UsesObjectEquals class Files {
      * @see java.nio.file.attribute.UserPrincipalLookupService
      */
     @ReleasesNoLocks
-    public static Path setOwner(Path path, UserPrincipal owner)
+    public static @PolyToFileSupported Path setOwner(@PolyToFileSupported Path path, UserPrincipal owner)
         throws IOException
     {
         FileOwnerAttributeView view =
@@ -2327,7 +2330,7 @@ public final @UsesObjectEquals class Files {
      *          method denies read access to the file.
      */
     @SideEffectFree
-    public static boolean isSymbolicLink(Path path) {
+    public static boolean isSymbolicLink(@MaybeToFileSupported Path path) {
         try {
             return readAttributes(path,
                                   BasicFileAttributes.class,
@@ -2367,7 +2370,7 @@ public final @UsesObjectEquals class Files {
      *          method denies read access to the file.
      */
     @SideEffectFree
-    public static boolean isDirectory(Path path, LinkOption... options) {
+    public static boolean isDirectory(@MaybeToFileSupported Path path, LinkOption... options) {
         try {
             var attrs = provider(path)
                     .readAttributesIfExists(path, BasicFileAttributes.class, options);
@@ -2407,7 +2410,7 @@ public final @UsesObjectEquals class Files {
      *          method denies read access to the file.
      */
     @SideEffectFree
-    public static boolean isRegularFile(Path path, LinkOption... options) {
+    public static boolean isRegularFile(@MaybeToFileSupported Path path, LinkOption... options) {
         try {
             var attrs = provider(path)
                     .readAttributesIfExists(path, BasicFileAttributes.class, options);
@@ -2446,7 +2449,7 @@ public final @UsesObjectEquals class Files {
      * @see BasicFileAttributes#lastModifiedTime
      */
     @ReleasesNoLocks
-    public static FileTime getLastModifiedTime(Path path, LinkOption... options)
+    public static FileTime getLastModifiedTime(@MaybeToFileSupported Path path, LinkOption... options)
         throws IOException
     {
         return readAttributes(path, BasicFileAttributes.class, options).lastModifiedTime();
@@ -2486,7 +2489,7 @@ public final @UsesObjectEquals class Files {
      * @see BasicFileAttributeView#setTimes
      */
     @ReleasesNoLocks
-    public static Path setLastModifiedTime(Path path, FileTime time)
+    public static @PolyToFileSupported Path setLastModifiedTime(@PolyToFileSupported Path path, FileTime time)
         throws IOException
     {
         getFileAttributeView(path, BasicFileAttributeView.class)
@@ -2516,7 +2519,7 @@ public final @UsesObjectEquals class Files {
      * @see BasicFileAttributes#size
      */
     @ReleasesNoLocks
-    public static long size(Path path) throws IOException {
+    public static long size(@MaybeToFileSupported Path path) throws IOException {
         return readAttributes(path, BasicFileAttributes.class).size();
     }
 
@@ -2569,7 +2572,7 @@ public final @UsesObjectEquals class Files {
      * @see FileSystemProvider#checkAccess
      */
     @SideEffectFree
-    public static boolean exists(Path path, LinkOption... options) {
+    public static boolean exists(@MaybeToFileSupported Path path, LinkOption... options) {
         return provider(path).exists(path, options);
     }
 
@@ -2605,7 +2608,7 @@ public final @UsesObjectEquals class Files {
      *          read access to the file.
      */
     @SideEffectFree
-    public static boolean notExists(Path path, LinkOption... options) {
+    public static boolean notExists(@MaybeToFileSupported Path path, LinkOption... options) {
         try {
             if (followLinks(options)) {
                 provider(path).checkAccess(path);
@@ -2664,7 +2667,7 @@ public final @UsesObjectEquals class Files {
      *          is invoked to check read access to the file.
      */
     @SideEffectFree
-    public static boolean isReadable(Path path) {
+    public static boolean isReadable(@MaybeToFileSupported Path path) {
         return isAccessible(path, AccessMode.READ);
     }
 
@@ -2696,7 +2699,7 @@ public final @UsesObjectEquals class Files {
      *          is invoked to check write access to the file.
      */
     @SideEffectFree
-    public static boolean isWritable(Path path) {
+    public static boolean isWritable(@MaybeToFileSupported Path path) {
         return isAccessible(path, AccessMode.WRITE);
     }
 
@@ -2732,7 +2735,7 @@ public final @UsesObjectEquals class Files {
      *          checkExec} is invoked to check execute access to the file.
      */
     @SideEffectFree
-    public static boolean isExecutable(Path path) {
+    public static boolean isExecutable(@MaybeToFileSupported Path path) {
         return isAccessible(path, AccessMode.EXECUTE);
     }
 
@@ -2829,10 +2832,10 @@ public final @UsesObjectEquals class Files {
      *          if an I/O error is thrown by a visitor method
      */
     @ReleasesNoLocks
-    public static Path walkFileTree(Path start,
+    public static @PolyToFileSupported Path walkFileTree(@PolyToFileSupported Path start,
                                     Set<FileVisitOption> options,
                                     int maxDepth,
-                                    FileVisitor<? super Path> visitor)
+                                    FileVisitor<? super @PolyToFileSupported Path> visitor)
         throws IOException
     {
         /**
@@ -2916,7 +2919,7 @@ public final @UsesObjectEquals class Files {
      *          if an I/O error is thrown by a visitor method
      */
     @ReleasesNoLocks
-    public static Path walkFileTree(Path start, FileVisitor<? super Path> visitor)
+    public static @PolyToFileSupported Path walkFileTree(@PolyToFileSupported Path start, FileVisitor<? super @PolyToFileSupported Path> visitor)
         throws IOException
     {
         return walkFileTree(start,
@@ -2956,7 +2959,7 @@ public final @UsesObjectEquals class Files {
      * @see #readAllLines
      */
     @ReleasesNoLocks
-    public static BufferedReader newBufferedReader(Path path, Charset cs)
+    public static BufferedReader newBufferedReader(@MaybeToFileSupported Path path, Charset cs)
         throws IOException
     {
         CharsetDecoder decoder = cs.newDecoder();
@@ -2993,7 +2996,7 @@ public final @UsesObjectEquals class Files {
      * @since 1.8
      */
     @ReleasesNoLocks
-    public static BufferedReader newBufferedReader(Path path) throws IOException {
+    public static BufferedReader newBufferedReader(@MaybeToFileSupported Path path) throws IOException {
         return newBufferedReader(path, UTF_8.INSTANCE);
     }
 
@@ -3048,7 +3051,7 @@ public final @UsesObjectEquals class Files {
      * @see #write(Path,Iterable,Charset,OpenOption[])
      */
     @ReleasesNoLocks
-    public static BufferedWriter newBufferedWriter(Path path, Charset cs,
+    public static BufferedWriter newBufferedWriter(@MaybeToFileSupported Path path, Charset cs,
                                                    OpenOption... options)
         throws IOException
     {
@@ -3099,7 +3102,7 @@ public final @UsesObjectEquals class Files {
      * @since 1.8
      */
     @ReleasesNoLocks
-    public static BufferedWriter newBufferedWriter(Path path, OpenOption... options)
+    public static BufferedWriter newBufferedWriter(@MaybeToFileSupported Path path, OpenOption... options)
         throws IOException
     {
         return newBufferedWriter(path, UTF_8.INSTANCE, options);
@@ -3171,7 +3174,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check that an existing file can be deleted.
      */
     @ReleasesNoLocks
-    public static long copy(InputStream in, Path target, CopyOption... options)
+    public static long copy(InputStream in, @MaybeToFileSupported Path target, CopyOption... options)
         throws IOException
     {
         // ensure not null before opening file
@@ -3256,7 +3259,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the file.
      */
     @ReleasesNoLocks
-    public static long copy(Path source, OutputStream out) throws IOException {
+    public static long copy(@MaybeToFileSupported Path source, OutputStream out) throws IOException {
         // ensure not null before opening file
         Objects.requireNonNull(out);
 
@@ -3336,7 +3339,7 @@ public final @UsesObjectEquals class Files {
      *          method is invoked to check read access to the file.
      */
     @SideEffectFree
-    public static byte[] readAllBytes(Path path) throws IOException {
+    public static byte[] readAllBytes(@MaybeToFileSupported Path path) throws IOException {
         try (SeekableByteChannel sbc = Files.newByteChannel(path);
              InputStream in = Channels.newInputStream(sbc)) {
             if (sbc instanceof FileChannelImpl)
@@ -3374,7 +3377,7 @@ public final @UsesObjectEquals class Files {
      * @since 11
      */
     @SideEffectFree
-    public static String readString(Path path) throws IOException {
+    public static String readString(@MaybeToFileSupported Path path) throws IOException {
         return readString(path, UTF_8.INSTANCE);
     }
 
@@ -3413,7 +3416,7 @@ public final @UsesObjectEquals class Files {
      * @since 11
      */
     @SideEffectFree
-    public static String readString(Path path, Charset cs) throws IOException {
+    public static String readString(@MaybeToFileSupported Path path, Charset cs) throws IOException {
         Objects.requireNonNull(path);
         Objects.requireNonNull(cs);
 
@@ -3463,7 +3466,7 @@ public final @UsesObjectEquals class Files {
      * @see #newBufferedReader
      */
     @SideEffectFree
-    public static List<String> readAllLines(Path path, Charset cs) throws IOException {
+    public static List<String> readAllLines(@MaybeToFileSupported Path path, Charset cs) throws IOException {
         try (BufferedReader reader = newBufferedReader(path, cs)) {
             List<String> result = new ArrayList<>();
             for (;;) {
@@ -3505,7 +3508,7 @@ public final @UsesObjectEquals class Files {
      * @since 1.8
      */
     @SideEffectFree
-    public static List<String> readAllLines(Path path) throws IOException {
+    public static List<String> readAllLines(@MaybeToFileSupported Path path) throws IOException {
         return readAllLines(path, UTF_8.INSTANCE);
     }
 
@@ -3560,7 +3563,7 @@ public final @UsesObjectEquals class Files {
      *          {@code DELETE_ON_CLOSE} option.
      */
     @ReleasesNoLocks
-    public static Path write(Path path, @PolySigned byte[] bytes, OpenOption... options)
+    public static @PolyToFileSupported Path write(@PolyToFileSupported Path path, @PolySigned byte[] bytes, OpenOption... options)
         throws IOException
     {
         // ensure bytes is not null before opening file
@@ -3629,7 +3632,7 @@ public final @UsesObjectEquals class Files {
      *          {@code DELETE_ON_CLOSE} option.
      */
     @ReleasesNoLocks
-    public static Path write(Path path, Iterable<? extends CharSequence> lines,
+    public static @PolyToFileSupported Path write(@PolyToFileSupported Path path, Iterable<? extends CharSequence> lines,
                              Charset cs, OpenOption... options)
         throws IOException
     {
@@ -3684,7 +3687,7 @@ public final @UsesObjectEquals class Files {
      * @since 1.8
      */
     @ReleasesNoLocks
-    public static Path write(Path path,
+    public static @PolyToFileSupported Path write(@PolyToFileSupported Path path,
                              Iterable<? extends CharSequence> lines,
                              OpenOption... options)
         throws IOException
@@ -3728,7 +3731,7 @@ public final @UsesObjectEquals class Files {
      * @since 11
      */
     @ReleasesNoLocks
-    public static Path writeString(Path path, CharSequence csq, OpenOption... options)
+    public static @PolyToFileSupported Path writeString(@PolyToFileSupported Path path, CharSequence csq, OpenOption... options)
             throws IOException
     {
         return writeString(path, csq, UTF_8.INSTANCE, options);
@@ -3781,7 +3784,7 @@ public final @UsesObjectEquals class Files {
      * @since 11
      */
     @ReleasesNoLocks
-    public static Path writeString(Path path, CharSequence csq, Charset cs, OpenOption... options)
+    public static @PolyToFileSupported Path writeString(@PolyToFileSupported Path path, CharSequence csq, Charset cs, OpenOption... options)
             throws IOException
     {
         // ensure the text is not null before opening file
@@ -3850,7 +3853,7 @@ public final @UsesObjectEquals class Files {
      * @since   1.8
      */
     @ReleasesNoLocks
-    public static @MustCall("close") Stream<Path> list(Path dir) throws IOException {
+    public static @MustCall("close") Stream<@PolyToFileSupported Path> list(@PolyToFileSupported Path dir) throws IOException {
         DirectoryStream<Path> ds = Files.newDirectoryStream(dir);
         try {
             final Iterator<Path> delegate = ds.iterator();
@@ -3977,7 +3980,7 @@ public final @UsesObjectEquals class Files {
      * @since   1.8
      */
     @ReleasesNoLocks
-    public static @MustCall("close") Stream<Path> walk(Path start,
+    public static @MustCall("close") Stream<@PolyToFileSupported Path> walk(@PolyToFileSupported Path start,
                                     int maxDepth,
                                     FileVisitOption... options)
         throws IOException
@@ -4037,7 +4040,7 @@ public final @UsesObjectEquals class Files {
      * @since   1.8
      */
     @ReleasesNoLocks
-    public static @MustCall("close") Stream<Path> walk(Path start, FileVisitOption... options) throws IOException {
+    public static @MustCall("close") Stream<@PolyToFileSupported Path> walk(@PolyToFileSupported Path start, FileVisitOption... options) throws IOException {
         return walk(start, Integer.MAX_VALUE, options);
     }
 
@@ -4096,9 +4099,9 @@ public final @UsesObjectEquals class Files {
      * @since   1.8
      */
     @ReleasesNoLocks
-    public static @MustCall("close") Stream<Path> find(Path start,
+    public static @MustCall("close") Stream<@PolyToFileSupported Path> find(@PolyToFileSupported Path start,
                                     int maxDepth,
-                                    BiPredicate<Path, BasicFileAttributes> matcher,
+                                    BiPredicate<@PolyToFileSupported Path, BasicFileAttributes> matcher,
                                     FileVisitOption... options)
         throws IOException
     {
@@ -4191,7 +4194,7 @@ public final @UsesObjectEquals class Files {
      * @since   1.8
      */
     @SideEffectFree
-    public static @MustCall("close") Stream<String> lines(Path path, Charset cs) throws IOException {
+    public static @MustCall("close") Stream<String> lines(@MaybeToFileSupported Path path, Charset cs) throws IOException {
         // Use the good splitting spliterator if:
         // 1) the path is associated with the default file system;
         // 2) the character set is supported; and
@@ -4294,7 +4297,7 @@ public final @UsesObjectEquals class Files {
      * @since 1.8
      */
     @SideEffectFree
-    public static @MustCall("close") Stream<String> lines(Path path) throws IOException {
+    public static @MustCall("close") Stream<String> lines(@MaybeToFileSupported Path path) throws IOException {
         return lines(path, UTF_8.INSTANCE);
     }
 }

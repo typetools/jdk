@@ -46,6 +46,8 @@ import jdk.internal.net.http.HttpRequestBuilderImpl;
 import jdk.internal.net.http.RequestPublishers;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * An HTTP request.
@@ -84,6 +86,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
  *
  * @since 11
  */
+@AnnotatedFor({"pathtofile"})
 public abstract class HttpRequest {
 
     /**
@@ -726,7 +729,7 @@ public abstract class HttpRequest {
          *         {@link SecurityManager#checkRead(String) checkRead}
          *         is invoked to check read access to the given file
          */
-        public static BodyPublisher ofFile(Path path) throws FileNotFoundException {
+        public static BodyPublisher ofFile(@MaybeToFileSupported Path path) throws FileNotFoundException {
             Objects.requireNonNull(path);
             return RequestPublishers.FilePublisher.create(path);
         }

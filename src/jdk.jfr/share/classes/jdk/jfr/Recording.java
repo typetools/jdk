@@ -40,6 +40,8 @@ import jdk.jfr.internal.PlatformRecording;
 import jdk.jfr.internal.Type;
 import jdk.jfr.internal.Utils;
 import jdk.jfr.internal.WriteableUserPath;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * Provides means to configure, start, stop and dump recording data to disk.
@@ -50,6 +52,7 @@ import jdk.jfr.internal.WriteableUserPath;
  *
  * @since 9
  */
+@AnnotatedFor({"pathtofile"})
 public final class Recording implements Closeable {
 
     private static class RecordingSettings extends EventSettings {
@@ -381,7 +384,7 @@ public final class Recording implements Closeable {
      * @see #getState()
      * @see #isToDisk()
      */
-    public void dump(Path destination) throws IOException {
+    public void dump(@MaybeToFileSupported Path destination) throws IOException {
         Objects.requireNonNull(destination, "destination");
         internal.dump(new WriteableUserPath(destination));
     }
@@ -479,7 +482,7 @@ public final class Recording implements Closeable {
      *
      * @throws IOException if the path is not writable
      */
-    public void setDestination(Path destination) throws IOException {
+    public void setDestination(@MaybeToFileSupported Path destination) throws IOException {
         internal.setDestination(destination != null ? new WriteableUserPath(destination) : null);
     }
 
@@ -489,7 +492,7 @@ public final class Recording implements Closeable {
      *
      * @return the destination file, or {@code null} if not set.
      */
-    public Path getDestination() {
+    public @MaybeToFileSupported Path getDestination() {
         WriteableUserPath usp = internal.getDestination();
         if (usp == null) {
             return null;

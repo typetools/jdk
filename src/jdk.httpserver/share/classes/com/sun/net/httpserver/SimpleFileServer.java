@@ -37,6 +37,8 @@ import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import sun.net.httpserver.simpleserver.FileServerHandler;
 import sun.net.httpserver.simpleserver.OutputFilter;
+import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A simple HTTP file server and its components (intended for testing,
@@ -114,6 +116,7 @@ import sun.net.httpserver.simpleserver.OutputFilter;
  *
  * @since 18
  */
+@AnnotatedFor({"pathtofile"})
 public final class SimpleFileServer {
 
     private static final UnaryOperator<String> MIME_TABLE =
@@ -193,7 +196,7 @@ public final class SimpleFileServer {
      *         rootDirectory is denied
      */
     public static HttpServer createFileServer(InetSocketAddress addr,
-                                              Path rootDirectory,
+                                              @MaybeToFileSupported Path rootDirectory,
                                               OutputLevel outputLevel) {
         Objects.requireNonNull(addr);
         Objects.requireNonNull(rootDirectory);
@@ -237,7 +240,7 @@ public final class SimpleFileServer {
      *         recursive {@link java.io.FilePermission} "{@code read}" of the
      *         rootDirectory is denied
      */
-    public static HttpHandler createFileHandler(Path rootDirectory) {
+    public static HttpHandler createFileHandler(@MaybeToFileSupported Path rootDirectory) {
         Objects.requireNonNull(rootDirectory);
         return FileServerHandler.create(rootDirectory, MIME_TABLE);
     }

@@ -47,6 +47,7 @@ import jdk.jfr.internal.consumer.FileAccess;
 import jdk.jfr.internal.consumer.ParserState;
 import jdk.jfr.internal.consumer.RecordingInput;
 import jdk.jfr.internal.consumer.filter.ChunkWriter;
+import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
  * A recording file.
@@ -57,6 +58,7 @@ import jdk.jfr.internal.consumer.filter.ChunkWriter;
  *
  * @since 9
  */
+@AnnotatedFor({"pathtofile"})
 public final class RecordingFile implements Closeable {
 
     private final ParserState parserState = new ParserState();
