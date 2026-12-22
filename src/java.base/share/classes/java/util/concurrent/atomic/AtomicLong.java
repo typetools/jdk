@@ -35,6 +35,8 @@
 
 package java.util.concurrent.atomic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+
 import java.lang.invoke.VarHandle;
 import java.util.function.LongBinaryOperator;
 import java.util.function.LongUnaryOperator;
@@ -84,6 +86,7 @@ public class AtomicLong extends Number implements java.io.Serializable {
      *
      * @param initialValue the initial value
      */
+    @SideEffectFree
     public AtomicLong(long initialValue) {
         value = initialValue;
     }
@@ -91,6 +94,7 @@ public class AtomicLong extends Number implements java.io.Serializable {
     /**
      * Creates a new AtomicLong with initial value {@code 0}.
      */
+    @SideEffectFree
     public AtomicLong() {
     }
 

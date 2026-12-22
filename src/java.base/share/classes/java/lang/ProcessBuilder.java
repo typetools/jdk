@@ -31,6 +31,7 @@ import org.checkerframework.checker.mustcall.qual.MustCall;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.tainting.qual.Untainted;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import jdk.internal.util.OperatingSystem;
@@ -219,6 +220,7 @@ public final class ProcessBuilder
      *
      * @param  command the list containing the program and its arguments
      */
+    @SideEffectFree
     public ProcessBuilder(List<@Untainted String> command) {
         if (command == null)
             throw new NullPointerException();
@@ -236,6 +238,7 @@ public final class ProcessBuilder
      *
      * @param command a string array containing the program and its arguments
      */
+    @SideEffectFree
     public ProcessBuilder(@Untainted String... command) {
         this.command = new ArrayList<>(command.length);
         for (String arg : command)

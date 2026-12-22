@@ -145,6 +145,7 @@ public class LinkedList<E>
     /**
      * Constructs an empty list.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedList() {
     }
 
@@ -156,6 +157,7 @@ public class LinkedList<E>
      * @param  c the collection whose elements are to be placed into this list
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod @PolyNonEmpty LinkedList(@PolyNonEmpty Collection<? extends E> c) {
         this();
         addAll(c);

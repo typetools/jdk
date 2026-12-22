@@ -265,6 +265,7 @@ public class ConcurrentLinkedQueue<E extends @NonNull Object> extends AbstractQu
     /**
      * Creates a {@code ConcurrentLinkedQueue} that is initially empty.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ConcurrentLinkedQueue() {
         head = tail = new Node<E>();
     }
@@ -278,6 +279,7 @@ public class ConcurrentLinkedQueue<E extends @NonNull Object> extends AbstractQu
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ConcurrentLinkedQueue(Collection<? extends E> c) {
         Node<E> h = null, t = null;
         for (E e : c) {

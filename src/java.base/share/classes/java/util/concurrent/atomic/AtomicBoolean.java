@@ -36,6 +36,7 @@
 package java.util.concurrent.atomic;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.invoke.MethodHandles;
@@ -71,6 +72,7 @@ public @UsesObjectEquals class AtomicBoolean implements java.io.Serializable {
      *
      * @param initialValue the initial value
      */
+    @SideEffectFree
     public AtomicBoolean(boolean initialValue) {
         if (initialValue)
             value = 1;
@@ -79,6 +81,7 @@ public @UsesObjectEquals class AtomicBoolean implements java.io.Serializable {
     /**
      * Creates a new {@code AtomicBoolean} with initial value {@code false}.
      */
+    @SideEffectFree
     public AtomicBoolean() {
     }
 

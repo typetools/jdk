@@ -187,6 +187,7 @@ public @SeqUngrowable class TreeMap<K,V>
      * {@code put(Object key, Object value)} call will throw a
      * {@code ClassCastException}.
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable TreeMap() {
         comparator = null;
     }
@@ -205,6 +206,7 @@ public @SeqUngrowable class TreeMap<K,V>
      *        If {@code null}, the {@linkplain Comparable natural
      *        ordering} of the keys will be used.
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable TreeMap(@Nullable Comparator<? super K> comparator) {
         this.comparator = comparator;
     }
@@ -223,6 +225,7 @@ public @SeqUngrowable class TreeMap<K,V>
      *         or are not mutually comparable
      * @throws NullPointerException if the specified map is null
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable @PolyNonEmpty TreeMap(@PolyNonEmpty Map<? extends K, ? extends V> m) {
         comparator = null;
         putAll(m);
@@ -237,6 +240,7 @@ public @SeqUngrowable class TreeMap<K,V>
      *         and whose comparator is to be used to sort this map
      * @throws NullPointerException if the specified map is null
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable @PolyNonEmpty TreeMap(@PolyNonEmpty SortedMap<K, ? extends V> m) {
         comparator = m.comparator();
         try {

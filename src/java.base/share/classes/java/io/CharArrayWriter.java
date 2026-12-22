@@ -66,6 +66,7 @@ public class CharArrayWriter extends Writer {
     /**
      * Creates a new CharArrayWriter.
      */
+    @SideEffectFree
     public CharArrayWriter() {
         this(32);
     }
@@ -76,6 +77,7 @@ public class CharArrayWriter extends Writer {
      * @param  initialSize  an int specifying the initial buffer size.
      * @throws IllegalArgumentException if initialSize is negative
      */
+    @SideEffectFree
     public CharArrayWriter(@NonNegative int initialSize) {
         if (initialSize < 0) {
             throw new IllegalArgumentException("Negative initial size: "

@@ -153,6 +153,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * capacity (11) that orders its elements according to their
      * {@linkplain Comparable natural ordering}.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue() {
         this(DEFAULT_INITIAL_CAPACITY, null);
     }
@@ -166,6 +167,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * @throws IllegalArgumentException if {@code initialCapacity} is less
      *         than 1
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue(@Positive int initialCapacity) {
         this(initialCapacity, null);
     }
@@ -179,6 +181,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      *         natural ordering} of the elements will be used.
      * @since 1.8
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue(@Nullable Comparator<? super E> comparator) {
         this(DEFAULT_INITIAL_CAPACITY, comparator);
     }
@@ -194,6 +197,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * @throws IllegalArgumentException if {@code initialCapacity} is
      *         less than 1
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue(@Positive int initialCapacity,
                          @Nullable Comparator<? super E> comparator) {
         // Note: This restriction of at least one is not actually needed,
@@ -220,6 +224,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod @PolyNonEmpty PriorityQueue(@PolyNonEmpty Collection<? extends E> c) {
         if (c instanceof SortedSet<?>) {
             SortedSet<? extends E> ss = (SortedSet<? extends E>) c;
@@ -251,6 +256,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * @throws NullPointerException if the specified priority queue or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue(PriorityQueue<? extends E> c) {
         this.comparator = (Comparator<? super E>) c.comparator();
         initFromPriorityQueue(c);
@@ -269,6 +275,7 @@ public class PriorityQueue<E extends @NonNull Object> extends AbstractQueue<E>
      * @throws NullPointerException if the specified sorted set or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityQueue(SortedSet<? extends E> c) {
         this.comparator = (Comparator<? super E>) c.comparator();
         initElementsFromCollection(c);

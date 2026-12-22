@@ -195,6 +195,7 @@ public class LinkedBlockingDeque<E extends Object>
      * Creates a {@code LinkedBlockingDeque} with a capacity of
      * {@link Integer#MAX_VALUE}.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedBlockingDeque() {
         this(Integer.MAX_VALUE);
     }
@@ -205,6 +206,7 @@ public class LinkedBlockingDeque<E extends Object>
      * @param capacity the capacity of this deque
      * @throws IllegalArgumentException if {@code capacity} is less than 1
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedBlockingDeque(int capacity) {
         if (capacity <= 0) throw new IllegalArgumentException();
         this.capacity = capacity;
@@ -220,6 +222,7 @@ public class LinkedBlockingDeque<E extends Object>
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedBlockingDeque(Collection<? extends E> c) {
         this(Integer.MAX_VALUE);
         addAll(c);

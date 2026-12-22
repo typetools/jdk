@@ -35,6 +35,8 @@
 
 package java.util.concurrent.atomic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+
 import java.io.Serializable;
 
 /**
@@ -78,6 +80,7 @@ public class DoubleAdder extends Striped64 implements Serializable {
     /**
      * Creates a new adder with initial sum of zero.
      */
+    @SideEffectFree
     public DoubleAdder() {
     }
 

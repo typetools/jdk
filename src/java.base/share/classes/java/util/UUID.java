@@ -140,6 +140,7 @@ public final class UUID implements java.io.Serializable, Comparable<UUID> {
      * @param  leastSigBits
      *         The least significant bits of the {@code UUID}
      */
+    @SideEffectFree
     public UUID(long mostSigBits, long leastSigBits) {
         this.mostSigBits = mostSigBits;
         this.leastSigBits = leastSigBits;

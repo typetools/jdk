@@ -212,6 +212,7 @@ public class Hashtable<K extends @NonNull Object,V extends @NonNull Object>
      * @throws     IllegalArgumentException  if the initial capacity is less
      *             than zero, or if the load factor is nonpositive.
      */
+    @SideEffectFree
     public @Modifiable Hashtable(@NonNegative int initialCapacity, float loadFactor) {
         if (initialCapacity < 0)
             throw new IllegalArgumentException("Illegal Capacity: "+
@@ -234,6 +235,7 @@ public class Hashtable<K extends @NonNull Object,V extends @NonNull Object>
      * @throws    IllegalArgumentException if the initial capacity is less
      *              than zero.
      */
+    @SideEffectFree
     public @Modifiable Hashtable(@NonNegative int initialCapacity) {
         this(initialCapacity, 0.75f);
     }
@@ -242,6 +244,7 @@ public class Hashtable<K extends @NonNull Object,V extends @NonNull Object>
      * Constructs a new, empty hashtable with a default initial capacity (11)
      * and load factor (0.75).
      */
+    @SideEffectFree
     public @Modifiable Hashtable() {
         this(11, 0.75f);
     }
@@ -255,6 +258,7 @@ public class Hashtable<K extends @NonNull Object,V extends @NonNull Object>
      * @throws NullPointerException if the specified map is null.
      * @since   1.2
      */
+    @SideEffectFree
     public @Modifiable Hashtable(Map<? extends K, ? extends V> t) {
         this(Math.max(2*t.size(), 11), 0.75f);
         putAll(t);

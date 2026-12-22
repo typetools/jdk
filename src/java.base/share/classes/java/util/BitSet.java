@@ -153,6 +153,7 @@ public class BitSet implements Cloneable, java.io.Serializable {
     /**
      * Creates a new bit set. All bits are initially {@code false}.
      */
+    @SideEffectFree
     public BitSet() {
         initWords(BITS_PER_WORD);
         sizeIsSticky = false;
@@ -167,6 +168,7 @@ public class BitSet implements Cloneable, java.io.Serializable {
      * @throws NegativeArraySizeException if the specified initial size
      *         is negative
      */
+    @SideEffectFree
     public BitSet(@NonNegative int nbits) {
         // nbits can't be negative; size 0 is OK
         if (nbits < 0)

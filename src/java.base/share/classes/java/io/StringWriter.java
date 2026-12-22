@@ -58,6 +58,7 @@ public class StringWriter extends Writer {
      * Create a new string writer using the default initial string-buffer
      * size.
      */
+    @SideEffectFree
     public StringWriter() {
         buf = new StringBuffer();
         lock = buf;
@@ -74,6 +75,7 @@ public class StringWriter extends Writer {
      * @throws IllegalArgumentException
      *         If {@code initialSize} is negative
      */
+    @SideEffectFree
     public StringWriter(@NonNegative int initialSize) {
         if (initialSize < 0) {
             throw new IllegalArgumentException("Negative buffer size");

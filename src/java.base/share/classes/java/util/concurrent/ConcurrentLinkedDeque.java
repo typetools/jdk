@@ -794,6 +794,7 @@ public class ConcurrentLinkedDeque<E extends @NonNull Object>
     /**
      * Constructs an empty deque.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ConcurrentLinkedDeque() {
         head = tail = new Node<E>();
     }
@@ -807,6 +808,7 @@ public class ConcurrentLinkedDeque<E extends @NonNull Object>
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ConcurrentLinkedDeque(Collection<? extends E> c) {
         // Copy c into a private chain of Nodes
         Node<E> h = null, t = null;

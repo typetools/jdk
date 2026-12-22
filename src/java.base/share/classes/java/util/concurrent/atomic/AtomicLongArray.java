@@ -36,6 +36,7 @@
 package java.util.concurrent.atomic;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.invoke.MethodHandles;
@@ -63,6 +64,7 @@ public @UsesObjectEquals class AtomicLongArray implements java.io.Serializable {
      *
      * @param length the length of the array
      */
+    @SideEffectFree
     public AtomicLongArray(int length) {
         array = new long[length];
     }
@@ -74,6 +76,7 @@ public @UsesObjectEquals class AtomicLongArray implements java.io.Serializable {
      * @param array the array to copy elements from
      * @throws NullPointerException if array is null
      */
+    @SideEffectFree
     public AtomicLongArray(long[] array) {
         // Visibility guaranteed by final field guarantees
         this.array = array.clone();

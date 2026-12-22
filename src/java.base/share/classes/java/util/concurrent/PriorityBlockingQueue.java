@@ -210,6 +210,7 @@ public class PriorityBlockingQueue<E extends Object> extends AbstractQueue<E>
      * initial capacity (11) that orders its elements according to
      * their {@linkplain Comparable natural ordering}.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityBlockingQueue() {
         this(DEFAULT_INITIAL_CAPACITY, null);
     }
@@ -223,6 +224,7 @@ public class PriorityBlockingQueue<E extends Object> extends AbstractQueue<E>
      * @throws IllegalArgumentException if {@code initialCapacity} is less
      *         than 1
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityBlockingQueue(int initialCapacity) {
         this(initialCapacity, null);
     }
@@ -239,6 +241,7 @@ public class PriorityBlockingQueue<E extends Object> extends AbstractQueue<E>
      * @throws IllegalArgumentException if {@code initialCapacity} is less
      *         than 1
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityBlockingQueue(int initialCapacity,
                                  @Nullable Comparator<? super E> comparator) {
         if (initialCapacity < 1)
@@ -263,6 +266,7 @@ public class PriorityBlockingQueue<E extends Object> extends AbstractQueue<E>
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod PriorityBlockingQueue(Collection<? extends E> c) {
         boolean heapify = true; // true if not known to be in heap order
         boolean screen = true;  // true if must screen for nulls

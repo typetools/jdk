@@ -30,6 +30,7 @@ import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.index.qual.Positive;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Arrays;
@@ -117,6 +118,7 @@ public class BufferedWriter extends Writer {
      *
      * @param  out  A Writer
      */
+    @SideEffectFree
     public @MustCallAlias BufferedWriter(@MustCallAlias Writer out) {
         this(out, initialBufferSize(), DEFAULT_MAX_BUFFER_SIZE);
     }
@@ -130,6 +132,7 @@ public class BufferedWriter extends Writer {
      *
      * @throws     IllegalArgumentException  If {@code sz <= 0}
      */
+    @SideEffectFree
     public @MustCallAlias BufferedWriter(@MustCallAlias Writer out, @Positive int sz) {
         this(out, sz, sz);
     }

@@ -142,6 +142,7 @@ import jdk.internal.vm.annotation.IntrinsicCandidate;
      * Constructs a string buffer with no characters in it and an
      * initial capacity of 16 characters.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public @Unique StringBuffer() {
         super(16);
@@ -155,6 +156,7 @@ import jdk.internal.vm.annotation.IntrinsicCandidate;
      * @throws     NegativeArraySizeException  if the {@code capacity}
      *             argument is less than {@code 0}.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public @Unique StringBuffer(@NonNegative int capacity) {
         super(capacity);
@@ -167,6 +169,7 @@ import jdk.internal.vm.annotation.IntrinsicCandidate;
      *
      * @param   str   the initial contents of the buffer.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public @Unique StringBuffer(String str) {
         super(str);
@@ -181,6 +184,7 @@ import jdk.internal.vm.annotation.IntrinsicCandidate;
      * @param      seq   the sequence to copy.
      * @since 1.5
      */
+    @SideEffectFree
     public @Unique StringBuffer(CharSequence seq) {
         super(seq);
     }

@@ -36,6 +36,7 @@
 package java.util.concurrent.atomic;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.invoke.MethodHandles;
@@ -72,6 +73,7 @@ public @UsesObjectEquals class AtomicReference<V> implements java.io.Serializabl
      *
      * @param initialValue the initial value
      */
+    @SideEffectFree
     public AtomicReference(V initialValue) {
         value = initialValue;
     }
@@ -79,6 +81,7 @@ public @UsesObjectEquals class AtomicReference<V> implements java.io.Serializabl
     /**
      * Creates a new AtomicReference with null initial value.
      */
+    @SideEffectFree
     public AtomicReference() {
     }
 

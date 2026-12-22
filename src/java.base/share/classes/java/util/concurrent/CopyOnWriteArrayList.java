@@ -155,6 +155,7 @@ public class CopyOnWriteArrayList<E>
     /**
      * Creates an empty list.
      */
+    @SideEffectFree
     public @Modifiable CopyOnWriteArrayList() {
         setArray(new Object[0]);
     }
@@ -167,6 +168,7 @@ public class CopyOnWriteArrayList<E>
      * @param c the collection of initially held elements
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable CopyOnWriteArrayList(Collection<? extends E> c) {
         Object[] es;
         if (c.getClass() == CopyOnWriteArrayList.class)
@@ -186,6 +188,7 @@ public class CopyOnWriteArrayList<E>
      *        internal array)
      * @throws NullPointerException if the specified array is null
      */
+    @SideEffectFree
     public @Modifiable CopyOnWriteArrayList(E[] toCopyIn) {
         setArray(Arrays.copyOf(toCopyIn, toCopyIn.length, Object[].class));
     }

@@ -378,6 +378,7 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
      * {@link #valueOf(byte)} is generally a better choice, as it is
      * likely to yield significantly better space and time performance.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public @PolyIndex @PolySigned @PolyValue Byte(@PolyIndex @PolySigned @PolyValue byte value) {
@@ -402,6 +403,7 @@ public final class Byte extends Number implements Comparable<Byte>, Constable {
      * {@code byte} primitive, or use {@link #valueOf(String)}
      * to convert a string to a {@code Byte} object.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public Byte(String s) throws NumberFormatException {

@@ -30,6 +30,7 @@ import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.CharBuffer;
@@ -109,6 +110,7 @@ public class OutputStreamWriter extends Writer {
      * @throws     UnsupportedEncodingException
      *             If the named encoding is not supported
      */
+    @SideEffectFree
     public @MustCallAlias OutputStreamWriter(@MustCallAlias OutputStream out, String charsetName)
         throws UnsupportedEncodingException
     {
@@ -126,6 +128,7 @@ public class OutputStreamWriter extends Writer {
      * @param  out  An OutputStream
      * @see Charset#defaultCharset()
      */
+    @SideEffectFree
     public @MustCallAlias OutputStreamWriter(@MustCallAlias OutputStream out) {
         super(out);
         se = StreamEncoder.forOutputStreamWriter(out, lockFor(this),
@@ -143,6 +146,7 @@ public class OutputStreamWriter extends Writer {
      *
      * @since 1.4
      */
+    @SideEffectFree
     public @MustCallAlias OutputStreamWriter(@MustCallAlias OutputStream out, Charset cs) {
         super(out);
         if (cs == null)
@@ -161,6 +165,7 @@ public class OutputStreamWriter extends Writer {
      *
      * @since 1.4
      */
+    @SideEffectFree
     public @MustCallAlias OutputStreamWriter(@MustCallAlias OutputStream out, CharsetEncoder enc) {
         super(out);
         if (enc == null)

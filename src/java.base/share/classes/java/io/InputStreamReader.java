@@ -32,6 +32,7 @@ import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.CharBuffer;
@@ -94,6 +95,7 @@ public class InputStreamReader extends Reader {
      *
      * @see Charset#defaultCharset()
      */
+    @SideEffectFree
     public @MustCallAlias InputStreamReader(@MustCallAlias InputStream in) {
         super(in);
         Charset cs = Charset.defaultCharset();
@@ -112,6 +114,7 @@ public class InputStreamReader extends Reader {
      * @throws     UnsupportedEncodingException
      *             If the named charset is not supported
      */
+    @SideEffectFree
     public @MustCallAlias InputStreamReader(@MustCallAlias InputStream in, String charsetName)
         throws UnsupportedEncodingException
     {
@@ -129,6 +132,7 @@ public class InputStreamReader extends Reader {
      *
      * @since 1.4
      */
+    @SideEffectFree
     public @MustCallAlias InputStreamReader(@MustCallAlias InputStream in, Charset cs) {
         super(in);
         if (cs == null)
@@ -144,6 +148,7 @@ public class InputStreamReader extends Reader {
      *
      * @since 1.4
      */
+    @SideEffectFree
     public @MustCallAlias InputStreamReader(@MustCallAlias InputStream in, CharsetDecoder dec) {
         super(in);
         if (dec == null)

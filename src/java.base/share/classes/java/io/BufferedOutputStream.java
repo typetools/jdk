@@ -31,6 +31,7 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.index.qual.Positive;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.signedness.qual.PolySigned;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Arrays;
@@ -111,6 +112,7 @@ public class BufferedOutputStream extends FilterOutputStream {
      *
      * @param   out   the underlying output stream.
      */
+    @SideEffectFree
     public @MustCallAlias BufferedOutputStream(@MustCallAlias OutputStream out) {
         this(out, initialBufferSize(), DEFAULT_MAX_BUFFER_SIZE);
     }
@@ -124,6 +126,7 @@ public class BufferedOutputStream extends FilterOutputStream {
      * @param   size   the buffer size.
      * @throws  IllegalArgumentException if size &lt;= 0.
      */
+    @SideEffectFree
     public @MustCallAlias BufferedOutputStream(@MustCallAlias OutputStream out, @Positive int size) {
         this(out, size, size);
     }

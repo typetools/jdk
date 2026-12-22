@@ -36,6 +36,7 @@
 package java.util.concurrent.atomic;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.invoke.MethodHandles;
@@ -68,6 +69,7 @@ public @UsesObjectEquals class AtomicReferenceArray<E> implements java.io.Serial
      *
      * @param length the length of the array
      */
+    @SideEffectFree
     public AtomicReferenceArray(int length) {
         array = new Object[length];
     }
@@ -79,6 +81,7 @@ public @UsesObjectEquals class AtomicReferenceArray<E> implements java.io.Serial
      * @param array the array to copy elements from
      * @throws NullPointerException if array is null
      */
+    @SideEffectFree
     public AtomicReferenceArray(E[] array) {
         // Visibility guaranteed by final field guarantees
         this.array = Arrays.copyOf(array, array.length, Object[].class);

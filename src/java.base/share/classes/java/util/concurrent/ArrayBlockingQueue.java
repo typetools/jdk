@@ -277,6 +277,7 @@ public class ArrayBlockingQueue<E extends Object> extends AbstractQueue<E>
      * @param capacity the capacity of this queue
      * @throws IllegalArgumentException if {@code capacity < 1}
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ArrayBlockingQueue(int capacity) {
         this(capacity, false);
     }
@@ -291,6 +292,7 @@ public class ArrayBlockingQueue<E extends Object> extends AbstractQueue<E>
      *        if {@code false} the access order is unspecified.
      * @throws IllegalArgumentException if {@code capacity < 1}
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ArrayBlockingQueue(int capacity, boolean fair) {
         if (capacity <= 0)
             throw new IllegalArgumentException();
@@ -316,6 +318,7 @@ public class ArrayBlockingQueue<E extends Object> extends AbstractQueue<E>
      * @throws NullPointerException if the specified collection or any
      *         of its elements are null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ArrayBlockingQueue(int capacity, boolean fair,
                               Collection<? extends E> c) {
         this(capacity, fair);

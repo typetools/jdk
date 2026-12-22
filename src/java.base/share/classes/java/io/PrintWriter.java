@@ -32,6 +32,7 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Objects;
@@ -108,6 +109,7 @@ public class PrintWriter extends Writer {
      *
      * @param  out        A character-output stream
      */
+    @SideEffectFree
     public @MustCallAlias PrintWriter(@MustCallAlias Writer out) {
         this(out, false);
     }
@@ -120,6 +122,7 @@ public class PrintWriter extends Writer {
      *                    {@code printf}, or {@code format} methods will
      *                    flush the output buffer
      */
+    @SideEffectFree
     public @MustCallAlias PrintWriter(@MustCallAlias Writer out, boolean autoFlush) {
         super(out);
         this.out = out;
@@ -138,6 +141,7 @@ public class PrintWriter extends Writer {
      * @see OutputStreamWriter#OutputStreamWriter(OutputStream)
      * @see Charset#defaultCharset()
      */
+    @SideEffectFree
     public @MustCallAlias PrintWriter(@MustCallAlias OutputStream out) {
         this(out, false);
     }
@@ -157,6 +161,7 @@ public class PrintWriter extends Writer {
      * @see OutputStreamWriter#OutputStreamWriter(OutputStream)
      * @see Charset#defaultCharset()
      */
+    @SideEffectFree
     public @MustCallAlias PrintWriter(@MustCallAlias OutputStream out, boolean autoFlush) {
         this(out, autoFlush, out instanceof PrintStream ps ? ps.charset() : Charset.defaultCharset());
     }
@@ -176,6 +181,7 @@ public class PrintWriter extends Writer {
      *
      * @since 10
      */
+    @SideEffectFree
     public @MustCallAlias PrintWriter(@MustCallAlias OutputStream out, boolean autoFlush, Charset charset) {
         this(new BufferedWriter(new OutputStreamWriter(out, charset)), autoFlush);
 

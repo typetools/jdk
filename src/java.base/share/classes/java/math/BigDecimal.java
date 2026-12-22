@@ -503,6 +503,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *         is not wholly within {@code in}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(char[] in, int offset, int len) {
         this(in,offset,len,MathContext.UNLIMITED);
     }
@@ -528,6 +529,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *         is not wholly within {@code in}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(char[] in, int offset, int len, MathContext mc) {
         // protect against huge length, negative values, and integer overflow
         try {
@@ -784,6 +786,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *         representation of a {@code BigDecimal}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(char[] in) {
         this(in, 0, in.length);
     }
@@ -806,6 +809,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *         representation of a {@code BigDecimal}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(char[] in, MathContext mc) {
         this(in, 0, in.length, mc);
     }
@@ -909,6 +913,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @throws NumberFormatException if {@code val} is not a valid
      *         representation of a {@code BigDecimal}.
      */
+    @SideEffectFree
     public BigDecimal(String val) {
         this(val.toCharArray(), 0, val.length());
     }
@@ -925,6 +930,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *         representation of a BigDecimal.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(String val, MathContext mc) {
         this(val.toCharArray(), 0, val.length(), mc);
     }
@@ -973,6 +979,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *        {@code BigDecimal}.
      * @throws NumberFormatException if {@code val} is infinite or NaN.
      */
+    @SideEffectFree
     public BigDecimal(double val) {
         this(val,MathContext.UNLIMITED);
     }
@@ -993,6 +1000,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @throws NumberFormatException if {@code val} is infinite or NaN.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(double val, MathContext mc) {
         if (Double.isInfinite(val) || Double.isNaN(val))
             throw new NumberFormatException("Infinite or NaN");
@@ -1091,6 +1099,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param val {@code BigInteger} value to be converted to
      *            {@code BigDecimal}.
      */
+    @SideEffectFree
     public BigDecimal(BigInteger val) {
         scale = 0;
         intVal = toStrictBigInteger(val);
@@ -1107,6 +1116,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param  mc the context to use.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(BigInteger val, MathContext mc) {
         this(toStrictBigInteger(val), 0, mc);
     }
@@ -1120,6 +1130,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param unscaledVal unscaled value of the {@code BigDecimal}.
      * @param scale scale of the {@code BigDecimal}.
      */
+    @SideEffectFree
     public BigDecimal(BigInteger unscaledVal, int scale) {
         // Negative scales are now allowed
         this.intVal = toStrictBigInteger(unscaledVal);
@@ -1140,6 +1151,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param  mc the context to use.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(BigInteger unscaledVal, int scale, MathContext mc) {
         unscaledVal = toStrictBigInteger(unscaledVal);
         long compactVal = compactValFor(unscaledVal);
@@ -1187,6 +1199,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      *            {@code BigDecimal}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(int val) {
         this.intCompact = val;
         this.scale = 0;
@@ -1202,6 +1215,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param  mc the context to use.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(int val, MathContext mc) {
         int mcp = mc.precision;
         long compactVal = val;
@@ -1230,6 +1244,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param val {@code long} value to be converted to {@code BigDecimal}.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(long val) {
         this.intCompact = val;
         this.intVal = (val == INFLATED) ? INFLATED_BIGINT : null;
@@ -1245,6 +1260,7 @@ public class BigDecimal extends Number implements Comparable<BigDecimal> {
      * @param  mc the context to use.
      * @since  1.5
      */
+    @SideEffectFree
     public BigDecimal(long val, MathContext mc) {
         int mcp = mc.precision;
         int mode = mc.roundingMode.oldMode;

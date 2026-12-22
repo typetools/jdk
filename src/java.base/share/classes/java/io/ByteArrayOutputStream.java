@@ -74,6 +74,7 @@ public class ByteArrayOutputStream extends OutputStream {
      * Creates a new {@code ByteArrayOutputStream}. The buffer capacity is
      * initially 32 bytes, though its size increases if necessary.
      */
+    @SideEffectFree
     public ByteArrayOutputStream() {
         this(32);
     }
@@ -85,6 +86,7 @@ public class ByteArrayOutputStream extends OutputStream {
      * @param  size   the initial size.
      * @throws IllegalArgumentException if size is negative.
      */
+    @SideEffectFree
     public ByteArrayOutputStream(@NonNegative int size) {
         if (size < 0) {
             throw new IllegalArgumentException("Negative initial size: "

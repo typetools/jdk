@@ -114,6 +114,7 @@ public final class StringBuilder
      * Constructs a string builder with no characters in it and an
      * initial capacity of 16 characters.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public StringBuilder() {
         super(16);
@@ -127,6 +128,7 @@ public final class StringBuilder
      * @throws     NegativeArraySizeException  if the {@code capacity}
      *               argument is less than {@code 0}.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public StringBuilder(@NonNegative int capacity) {
         super(capacity);
@@ -139,6 +141,7 @@ public final class StringBuilder
      *
      * @param   str   the initial contents of the buffer.
      */
+    @SideEffectFree
     @IntrinsicCandidate
     public StringBuilder(String str) {
         super(str);
@@ -152,6 +155,7 @@ public final class StringBuilder
      *
      * @param      seq   the sequence to copy.
      */
+    @SideEffectFree
     public StringBuilder(CharSequence seq) {
         super(seq);
     }

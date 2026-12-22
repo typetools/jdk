@@ -167,6 +167,7 @@ public class Vector<E>
      * @throws IllegalArgumentException if the specified initial capacity
      *         is negative
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod Vector(@NonNegative int initialCapacity, int capacityIncrement) {
         super();
         if (initialCapacity < 0)
@@ -184,6 +185,7 @@ public class Vector<E>
      * @throws IllegalArgumentException if the specified initial capacity
      *         is negative
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod Vector(@NonNegative int initialCapacity) {
         this(initialCapacity, 0);
     }
@@ -193,6 +195,7 @@ public class Vector<E>
      * has size {@code 10} and its standard capacity increment is
      * zero.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod Vector() {
         this(10);
     }
@@ -207,6 +210,7 @@ public class Vector<E>
      * @throws NullPointerException if the specified collection is null
      * @since   1.2
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod @PolyNonEmpty Vector(@PolyNonEmpty Collection<? extends E> c) {
         Object[] a = c.toArray();
         elementCount = a.length;

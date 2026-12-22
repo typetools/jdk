@@ -31,6 +31,7 @@ import org.checkerframework.checker.index.qual.LTEqLengthOf;
 import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.mustcall.qual.MustCall;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.ArrayList;
@@ -67,6 +68,7 @@ public abstract class InputStream implements Closeable {
     /**
      * Constructor for subclasses to call.
      */
+    @SideEffectFree
     public InputStream() {}
 
     /**

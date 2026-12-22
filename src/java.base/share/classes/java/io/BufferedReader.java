@@ -38,6 +38,7 @@ import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.dataflow.qual.SideEffectsOnly;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.DoesNotUnrefineReceiver;
@@ -114,6 +115,7 @@ public class BufferedReader extends Reader {
      *
      * @throws IllegalArgumentException  If {@code sz <= 0}
      */
+    @SideEffectFree
     public @MustCallAlias BufferedReader(@MustCallAlias Reader in, @Positive int sz) {
         super(in);
         if (sz <= 0)
@@ -129,6 +131,7 @@ public class BufferedReader extends Reader {
      *
      * @param  in   A Reader
      */
+    @SideEffectFree
     public @MustCallAlias BufferedReader(@MustCallAlias Reader in) {
         this(in, DEFAULT_CHAR_BUFFER_SIZE);
     }
