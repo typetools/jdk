@@ -31,6 +31,7 @@ import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.common.value.qual.MinLen;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.*;
@@ -200,6 +201,7 @@ public @UsesObjectEquals class StringTokenizer implements Enumeration<Object> {
      *                         as tokens.
      * @throws    NullPointerException if str is {@code null}
      */
+    @SideEffectFree
     public StringTokenizer(String str, @Nullable String delim, boolean returnDelims) {
         currentPosition = 0;
         newPosition = -1;
@@ -226,6 +228,7 @@ public @UsesObjectEquals class StringTokenizer implements Enumeration<Object> {
      * @param   delim   the delimiters.
      * @throws    NullPointerException if str is {@code null}
      */
+    @SideEffectFree
     public StringTokenizer(String str, @Nullable String delim) {
         this(str, delim, false);
     }
@@ -241,6 +244,7 @@ public @UsesObjectEquals class StringTokenizer implements Enumeration<Object> {
      * @param   str   a string to be parsed.
      * @throws    NullPointerException if str is {@code null}
      */
+    @SideEffectFree
     public StringTokenizer(String str) {
         this(str, " \t\n\r\f", false);
     }

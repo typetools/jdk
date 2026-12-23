@@ -126,6 +126,7 @@ public class HashSet<E>
      * Constructs a new, empty set; the backing {@code HashMap} instance has
      * default initial capacity (16) and load factor (0.75).
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod HashSet() {
         map = new HashMap<>();
     }
@@ -139,6 +140,7 @@ public class HashSet<E>
      * @param c the collection whose elements are to be placed into this set
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod @PolyNonEmpty HashSet(@PolyNonEmpty Collection<? extends E> c) {
         map = HashMap.newHashMap(Math.max(c.size(), 12));
         addAll(c);
@@ -157,6 +159,7 @@ public class HashSet<E>
      * @throws     IllegalArgumentException if the initial capacity is less
      *             than zero, or if the load factor is nonpositive
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod HashSet(@NonNegative int initialCapacity, float loadFactor) {
         map = new HashMap<>(initialCapacity, loadFactor);
     }
@@ -173,6 +176,7 @@ public class HashSet<E>
      * @throws     IllegalArgumentException if the initial capacity is less
      *             than zero
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod HashSet(@NonNegative int initialCapacity) {
         map = new HashMap<>(initialCapacity);
     }

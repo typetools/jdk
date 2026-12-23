@@ -117,6 +117,7 @@ public final class Boolean implements java.io.Serializable,
      * Also consider using the final fields {@link #TRUE} and {@link #FALSE}
      * if possible.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public @PolyValue Boolean(@PolyValue boolean value) {
@@ -138,6 +139,7 @@ public final class Boolean implements java.io.Serializable,
      * {@code boolean} primitive, or use {@link #valueOf(String)}
      * to convert a string to a {@code Boolean} object.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public Boolean(@Nullable String s) {

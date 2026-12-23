@@ -652,6 +652,7 @@ public final class Float extends Number
      * {@link #valueOf(float)} is generally a better choice, as it is
      * likely to yield significantly better space and time performance.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public @PolyValue Float(@PolyValue float value) {
@@ -669,6 +670,7 @@ public final class Float extends Number
      * static factory method {@link #valueOf(float)} method as follows:
      * {@code Float.valueOf((float)value)}.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public @PolyValue Float(@PolyValue double value) {
@@ -691,6 +693,7 @@ public final class Float extends Number
      * {@code float} primitive, or use {@link #valueOf(String)}
      * to convert a string to a {@code Float} object.
      */
+    @SideEffectFree
     @StaticallyExecutable
     @Deprecated(since="9", forRemoval = true)
     public Float(String s) throws NumberFormatException {

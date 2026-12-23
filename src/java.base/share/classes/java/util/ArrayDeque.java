@@ -204,6 +204,7 @@ public class ArrayDeque<E extends @NonNull Object> extends AbstractCollection<E>
      * Constructs an empty array deque with an initial capacity
      * sufficient to hold 16 elements.
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ArrayDeque() {
         elements = new Object[16 + 1];
     }
@@ -214,6 +215,7 @@ public class ArrayDeque<E extends @NonNull Object> extends AbstractCollection<E>
      *
      * @param numElements lower bound on initial capacity of the deque
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod ArrayDeque(@NonNegative int numElements) {
         elements =
             new Object[(numElements < 1) ? 1 :
@@ -231,6 +233,7 @@ public class ArrayDeque<E extends @NonNull Object> extends AbstractCollection<E>
      * @param c the collection whose elements are to be placed into the deque
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod @PolyNonEmpty ArrayDeque(@PolyNonEmpty Collection<? extends E> c) {
         this(c.size());
         copyElements(c);

@@ -36,6 +36,7 @@
 package java.util.concurrent.atomic;
 
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.lang.invoke.VarHandle;
@@ -74,6 +75,7 @@ public @UsesObjectEquals class AtomicInteger extends Number implements java.io.S
      *
      * @param initialValue the initial value
      */
+    @SideEffectFree
     public AtomicInteger(int initialValue) {
         value = initialValue;
     }
@@ -81,6 +83,7 @@ public @UsesObjectEquals class AtomicInteger extends Number implements java.io.S
     /**
      * Creates a new AtomicInteger with initial value {@code 0}.
      */
+    @SideEffectFree
     public AtomicInteger() {
     }
 

@@ -31,6 +31,7 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.mustcall.qual.MustCall;
 import org.checkerframework.checker.signedness.qual.PolySigned;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Objects;
@@ -58,6 +59,7 @@ public abstract @UsesObjectEquals class OutputStream implements Closeable, Flush
     /**
      * Constructor for subclasses to call.
      */
+    @SideEffectFree
     public OutputStream() {}
 
     /**

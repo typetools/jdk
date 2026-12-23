@@ -32,6 +32,7 @@ import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.CharBuffer;
@@ -163,6 +164,7 @@ public abstract @UsesObjectEquals class Reader implements Readable, Closeable {
      * Creates a new character-stream reader whose critical sections will
      * synchronize on the reader itself.
      */
+    @SideEffectFree
     protected Reader() {
         this.lock = this;
     }
@@ -173,6 +175,7 @@ public abstract @UsesObjectEquals class Reader implements Readable, Closeable {
      *
      * @param lock  The Object to synchronize on.
      */
+    @SideEffectFree
     protected Reader(Object lock) {
         if (lock == null) {
             throw new NullPointerException();

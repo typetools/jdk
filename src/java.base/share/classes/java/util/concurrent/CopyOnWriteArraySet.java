@@ -127,6 +127,7 @@ public class CopyOnWriteArraySet<E> extends AbstractSet<E>
     /**
      * Creates an empty set.
      */
+    @SideEffectFree
     public @Modifiable CopyOnWriteArraySet() {
         al = new CopyOnWriteArrayList<E>();
     }
@@ -138,6 +139,7 @@ public class CopyOnWriteArraySet<E> extends AbstractSet<E>
      * @param c the collection of elements to initially contain
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable CopyOnWriteArraySet(Collection<? extends E> c) {
         if (c.getClass() == CopyOnWriteArraySet.class) {
             @SuppressWarnings("unchecked") CopyOnWriteArraySet<E> cc =

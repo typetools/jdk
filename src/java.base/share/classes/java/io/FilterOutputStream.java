@@ -32,6 +32,7 @@ import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.signedness.qual.PolySigned;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.CFComment;
 
@@ -80,6 +81,7 @@ public class FilterOutputStream extends OutputStream {
      *                {@code null} if this instance is to be
      *                created without an underlying stream.
      */
+    @SideEffectFree
     public @MustCallAlias FilterOutputStream(@Nullable @MustCallAlias OutputStream out) {
         this.out = out;
     }

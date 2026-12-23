@@ -148,6 +148,7 @@ public final class MathContext implements Serializable {
      * @throws IllegalArgumentException if the {@code setPrecision} parameter is less
      *         than zero.
      */
+    @SideEffectFree
     public MathContext(int setPrecision) {
         this(setPrecision, DEFAULT_ROUNDINGMODE);
     }
@@ -162,6 +163,7 @@ public final class MathContext implements Serializable {
      *         than zero.
      * @throws NullPointerException if the rounding mode argument is {@code null}
      */
+    @SideEffectFree
     public MathContext(int setPrecision,
                        RoundingMode setRoundingMode) {
         if (setPrecision < MIN_DIGITS)
@@ -188,6 +190,7 @@ public final class MathContext implements Serializable {
      * or of incorrect format
      * @throws NullPointerException if the argument is {@code null}
      */
+    @SideEffectFree
     public MathContext(String val) {
         int setPrecision;
         if (val == null)

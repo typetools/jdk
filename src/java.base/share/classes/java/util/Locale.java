@@ -748,6 +748,7 @@ public final class Locale implements Cloneable, Serializable {
      * See the {@code Locale} class description for the details.
      * @throws    NullPointerException thrown if any argument is null.
      */
+    @SideEffectFree
     @Deprecated(since="19")
     public Locale(String language, String country, String variant) {
         if (language == null || country == null || variant == null) {
@@ -780,6 +781,7 @@ public final class Locale implements Cloneable, Serializable {
      * See the {@code Locale} class description about valid country values.
      * @throws    NullPointerException thrown if either argument is null.
      */
+    @SideEffectFree
     @Deprecated(since="19")
     public Locale(String language, String country) {
         this(language, country, "");
@@ -806,6 +808,7 @@ public final class Locale implements Cloneable, Serializable {
      * @throws    NullPointerException thrown if argument is null.
      * @since 1.4
      */
+    @SideEffectFree
     @Deprecated(since="19")
     public Locale(String language) {
         this(language, "", "");

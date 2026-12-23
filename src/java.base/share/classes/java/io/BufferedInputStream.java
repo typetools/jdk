@@ -32,6 +32,7 @@ import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.index.qual.Positive;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Arrays;
@@ -225,6 +226,7 @@ public class BufferedInputStream extends FilterInputStream {
      *
      * @param   in   the underlying input stream.
      */
+    @SideEffectFree
     public @MustCallAlias BufferedInputStream(@MustCallAlias InputStream in) {
         this(in, DEFAULT_BUFFER_SIZE);
     }
@@ -241,6 +243,7 @@ public class BufferedInputStream extends FilterInputStream {
      * @param   size   the buffer size.
      * @throws  IllegalArgumentException if {@code size <= 0}.
      */
+    @SideEffectFree
     public @MustCallAlias BufferedInputStream(@MustCallAlias InputStream in, @Positive int size) {
         super(in);
         if (size <= 0) {

@@ -157,6 +157,7 @@ public class LinkedHashSet<E>
      * @throws     IllegalArgumentException  if the initial capacity is less
      *               than zero, or if the load factor is nonpositive
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedHashSet(int initialCapacity, float loadFactor) {
         super(initialCapacity, loadFactor, true);
     }
@@ -173,6 +174,7 @@ public class LinkedHashSet<E>
      * @throws  IllegalArgumentException if the initial capacity is less
      *              than zero
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedHashSet(int initialCapacity) {
         super(initialCapacity, .75f, true);
     }
@@ -196,6 +198,7 @@ public class LinkedHashSet<E>
      *           this set
      * @throws NullPointerException if the specified collection is null
      */
+    @SideEffectFree
     public @Modifiable @IteratorPolyMod LinkedHashSet(Collection<? extends E> c) {
         super(HashMap.calculateHashMapCapacity(Math.max(c.size(), 12)), .75f, true);
         addAll(c);

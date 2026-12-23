@@ -28,6 +28,7 @@ package java.lang;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.common.value.qual.PolyValue;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -62,6 +63,7 @@ public abstract class Number implements java.io.Serializable {
     /**
      * Constructor for subclasses to call.
      */
+    @SideEffectFree
     public Number() {super();}
 
     /**

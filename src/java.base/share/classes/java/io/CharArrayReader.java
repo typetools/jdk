@@ -31,6 +31,7 @@ import org.checkerframework.checker.index.qual.LTEqLengthOf;
 import org.checkerframework.checker.index.qual.LTLengthOf;
 import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.mustcall.qual.InheritableMustCall;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.nio.CharBuffer;
@@ -65,6 +66,7 @@ public class CharArrayReader extends Reader {
      * Creates a CharArrayReader from the specified array of chars.
      * @param buf       Input buffer (not copied)
      */
+    @SideEffectFree
     public CharArrayReader(char[] buf) {
         this.buf = buf;
         this.pos = 0;
@@ -88,6 +90,7 @@ public class CharArrayReader extends Reader {
      * @param offset    Offset of the first char to read
      * @param length    Number of chars to read
      */
+    @SideEffectFree
     public CharArrayReader(char[] buf, @IndexOrHigh({"#1"}) int offset, @LTLengthOf(value={"#1"}, offset={"#2 - 1"}) @NonNegative int length) {
         if ((offset < 0) || (offset > buf.length) || (length < 0) ||
             ((offset + length) < 0)) {

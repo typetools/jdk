@@ -1095,6 +1095,7 @@ public @SeqUngrowable class ConcurrentSkipListMap<K,V> extends AbstractMap<K,V>
      * Constructs a new, empty map, sorted according to the
      * {@linkplain Comparable natural ordering} of the keys.
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable ConcurrentSkipListMap() {
         this.comparator = null;
     }
@@ -1107,6 +1108,7 @@ public @SeqUngrowable class ConcurrentSkipListMap<K,V> extends AbstractMap<K,V>
      *        If {@code null}, the {@linkplain Comparable natural
      *        ordering} of the keys will be used.
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable ConcurrentSkipListMap(@Nullable Comparator<? super K> comparator) {
         this.comparator = comparator;
     }
@@ -1122,6 +1124,7 @@ public @SeqUngrowable class ConcurrentSkipListMap<K,V> extends AbstractMap<K,V>
      * @throws NullPointerException if the specified map or any of its keys
      *         or values are null
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable ConcurrentSkipListMap(Map<? extends K, ? extends V> m) {
         this.comparator = null;
         putAll(m);
@@ -1136,6 +1139,7 @@ public @SeqUngrowable class ConcurrentSkipListMap<K,V> extends AbstractMap<K,V>
      * @throws NullPointerException if the specified sorted map or any of
      *         its keys or values are null
      */
+    @SideEffectFree
     public @Growable @Shrinkable @Replaceable @SeqUngrowable ConcurrentSkipListMap(SortedMap<K, ? extends V> m) {
         this.comparator = m.comparator();
         buildFromSorted(m); // initializes transients

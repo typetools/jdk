@@ -31,6 +31,7 @@ import org.checkerframework.checker.index.qual.NonNegative;
 import org.checkerframework.checker.interning.qual.UsesObjectEquals;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import java.util.Objects;
@@ -167,6 +168,7 @@ public abstract @UsesObjectEquals class Writer implements Appendable, Closeable,
      * Creates a new character-stream writer whose critical sections will
      * synchronize on the writer itself.
      */
+    @SideEffectFree
     protected Writer() {
         this.lock = this;
     }
@@ -193,6 +195,7 @@ public abstract @UsesObjectEquals class Writer implements Appendable, Closeable,
      * @param  lock
      *         Object to synchronize on
      */
+    @SideEffectFree
     protected Writer(Object lock) {
         if (lock == null) {
             throw new NullPointerException();

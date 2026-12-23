@@ -321,6 +321,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      *         negative or greater than or equal to the array length.
      * @since 9
      */
+    @SideEffectFree
     public BigInteger(byte[] val, int off, int len) {
         if (val.length == 0) {
             throw new NumberFormatException("Zero length BigInteger");
@@ -350,6 +351,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      *         BigInteger.
      * @throws NumberFormatException {@code val} is zero bytes long.
      */
+    @SideEffectFree
     public BigInteger(byte[] val) {
         this(val, 0, val.length);
     }
@@ -407,6 +409,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      *         negative or greater than or equal to the array length.
      * @since 9
      */
+    @SideEffectFree
     public BigInteger(@IntRange(from = -1, to = 1) int signum, byte[] magnitude, int off, int len) {
         if (signum < -1 || signum > 1) {
             throw(new NumberFormatException("Invalid signum value"));
@@ -446,6 +449,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      *         legal values (-1, 0, and 1), or {@code signum} is 0 and
      *         {@code magnitude} contains one or more non-zero bytes.
      */
+    @SideEffectFree
     public BigInteger(@IntRange(from = -1, to = 1) int signum, byte[] magnitude) {
          this(signum, magnitude, 0, magnitude.length);
     }
@@ -492,6 +496,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      *         outside the range from {@link Character#MIN_RADIX} to
      *         {@link Character#MAX_RADIX}, inclusive.
      */
+    @SideEffectFree
     public BigInteger(String val, @IntRange(from = 2, to = 36) int radix) {
         int cursor = 0, numDigits;
         final int len = val.length();
@@ -686,6 +691,7 @@ public class BigInteger extends Number implements Comparable<BigInteger> {
      * @throws NumberFormatException {@code val} is not a valid representation
      *         of a BigInteger.
      */
+    @SideEffectFree
     public BigInteger(String val) {
         this(val, 10);
     }

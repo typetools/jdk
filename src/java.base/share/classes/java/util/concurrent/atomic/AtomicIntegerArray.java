@@ -35,6 +35,8 @@
 
 package java.util.concurrent.atomic;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.util.function.IntBinaryOperator;
@@ -59,6 +61,7 @@ public class AtomicIntegerArray implements java.io.Serializable {
      *
      * @param length the length of the array
      */
+    @SideEffectFree
     public AtomicIntegerArray(int length) {
         array = new int[length];
     }
@@ -70,6 +73,7 @@ public class AtomicIntegerArray implements java.io.Serializable {
      * @param array the array to copy elements from
      * @throws NullPointerException if array is null
      */
+    @SideEffectFree
     public AtomicIntegerArray(int[] array) {
         // Visibility guaranteed by final field guarantees
         this.array = array.clone();

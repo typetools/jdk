@@ -32,6 +32,7 @@ import org.checkerframework.checker.lock.qual.GuardSatisfied;
 import org.checkerframework.checker.mustcall.qual.MustCallAlias;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 import jdk.internal.util.ByteArray;
@@ -73,6 +74,7 @@ public class DataOutputStream extends FilterOutputStream implements DataOutput {
      *                use.
      * @see     java.io.FilterOutputStream#out
      */
+    @SideEffectFree
     public @MustCallAlias DataOutputStream(@MustCallAlias OutputStream out) {
         super(out);
     }
